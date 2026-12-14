@@ -10786,7 +10786,7 @@ export const dumpRu = {
           expanded_title: "Информация",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "2ff6c603-52ca-4ecc-9362-2db9dd7eaa2b",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10972,7 +10972,7 @@ export const dumpRu = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - Я студентка.",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - Я студентка.",
                     ],
                   },
                   id: "c98b12c1-fa9e-5b31-8d0f-196c20ad14c5",
@@ -10993,7 +10993,7 @@ export const dumpRu = {
           expanded_title: "Информация",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "415767e8-8f8d-4da9-ba7d-c62e10a03368",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11133,7 +11133,7 @@ export const dumpRu = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - добрый день",
-                      "こんばんは (tr(こんばんは)) - добрый вечер",
+                      "こんばんは (tr(こんばんわ)) - добрый вечер",
                     ],
                   },
                   id: "0e5cd144-32a1-5c23-8546-3860943d3515",

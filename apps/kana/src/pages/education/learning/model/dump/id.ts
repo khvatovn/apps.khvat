@@ -10786,7 +10786,7 @@ export const dumpId = {
           expanded_title: "Informasi",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "ce1e3b5d-defa-404b-9906-6799c119b949",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10972,7 +10972,7 @@ export const dumpId = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - Saya seorang siswi.",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - Saya seorang siswi.",
                     ],
                   },
                   id: "23ab8ad5-2210-5ac2-975d-237e8a0c3063",
@@ -10993,7 +10993,7 @@ export const dumpId = {
           expanded_title: "Informasi",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "8171203a-4bba-4b36-8322-8fa2b2ad4d8e",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11133,7 +11133,7 @@ export const dumpId = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - selamat siang",
-                      "こんばんは (tr(こんばんは)) - selamat malam",
+                      "こんばんは (tr(こんばんわ)) - selamat malam",
                     ],
                   },
                   id: "574b6e19-621e-5170-9166-b0ecd4706622",

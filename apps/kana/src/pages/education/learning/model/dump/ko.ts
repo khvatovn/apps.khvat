@@ -10786,7 +10786,7 @@ export const dumpKo = {
           expanded_title: "정보",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "9fd503d5-4993-4675-bfb6-8e6db3d78331",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10969,7 +10969,7 @@ export const dumpKo = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - 저는 학생입니다.",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - 저는 학생입니다.",
                     ],
                   },
                   id: "c8f83041-80ae-5364-9f7c-ec5b59364273",
@@ -10990,7 +10990,7 @@ export const dumpKo = {
           expanded_title: "정보",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "e5d5ad05-50c9-4840-9453-8e6821a5b357",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11130,7 +11130,7 @@ export const dumpKo = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - 안녕하세요",
-                      "こんばんは (tr(こんばんは)) - 안녕하세요",
+                      "こんばんは (tr(こんばんわ)) - 안녕하세요",
                     ],
                   },
                   id: "ccd93b31-e66d-54f6-85c0-97810147a0f8",

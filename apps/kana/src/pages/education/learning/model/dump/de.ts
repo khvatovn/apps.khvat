@@ -10788,7 +10788,7 @@ export const dumpDe = {
           expanded_title: "Information",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "8eb64282-cd6b-4ae6-80e5-cca45aa16470",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10974,7 +10974,7 @@ export const dumpDe = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - Ich bin eine Studentin.",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - Ich bin eine Studentin.",
                     ],
                   },
                   id: "69fca04b-8338-588c-85a3-893e04c52b29",
@@ -10995,7 +10995,7 @@ export const dumpDe = {
           expanded_title: "Information",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "2cd43441-15ce-4b04-ad4b-862a9d43ae1c",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11135,7 +11135,7 @@ export const dumpDe = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - Guten Tag",
-                      "こんばんは (tr(こんばんは)) - Guten Abend",
+                      "こんばんは (tr(こんばんわ)) - Guten Abend",
                     ],
                   },
                   id: "9bdae3c4-3177-57a0-91f2-621a1de08beb",

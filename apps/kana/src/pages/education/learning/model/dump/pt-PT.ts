@@ -10786,7 +10786,7 @@ export const dumpPtPT = {
           expanded_title: "Informação",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "1e613302-23d7-47f3-a75f-94d4deae9dd8",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10972,7 +10972,7 @@ export const dumpPtPT = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - Sou aluna.",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - Sou aluna.",
                     ],
                   },
                   id: "d41b20b5-7e24-5203-9f96-787009cdae27",
@@ -10993,7 +10993,7 @@ export const dumpPtPT = {
           expanded_title: "Informação",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "4028d6ca-d6a2-426e-ad7e-b73610394a9e",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11133,7 +11133,7 @@ export const dumpPtPT = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - boa tarde",
-                      "こんばんは (tr(こんばんは)) - boa noite",
+                      "こんばんは (tr(こんばんわ)) - boa noite",
                     ],
                   },
                   id: "f5785a16-1d95-5154-91dd-38982adb5f05",

@@ -10786,7 +10786,7 @@ export const dumpFr = {
           expanded_title: "Information",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "79abfab9-b413-43f4-b5df-664580243006",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10972,7 +10972,7 @@ export const dumpFr = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - Je suis étudiante.",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - Je suis étudiante.",
                     ],
                   },
                   id: "59dd50c5-810b-57f8-958d-22f08b781c1a",
@@ -10993,7 +10993,7 @@ export const dumpFr = {
           expanded_title: "Information",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "21ff035e-c621-4888-84c8-0dedf53d1a72",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11133,7 +11133,7 @@ export const dumpFr = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - bonjour",
-                      "こんばんは (tr(こんばんは)) - bonsoir",
+                      "こんばんは (tr(こんばんわ)) - bonsoir",
                     ],
                   },
                   id: "3db34737-b5a1-5dff-aa51-2cbe7e0684a9",

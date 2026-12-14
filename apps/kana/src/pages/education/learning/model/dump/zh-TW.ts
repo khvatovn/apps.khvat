@@ -10782,7 +10782,7 @@ export const dumpZhTW = {
           expanded_title: "資訊",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "f3422126-ab7e-49f7-b97b-6e522a0949ef",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10965,7 +10965,7 @@ export const dumpZhTW = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - 我是學生。",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - 我是學生。",
                     ],
                   },
                   id: "a8f15364-d327-5885-8a4e-fd788df4ed3c",
@@ -10986,7 +10986,7 @@ export const dumpZhTW = {
           expanded_title: "資訊",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "a719bb99-a785-479d-9b80-acaffdbb2f44",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11126,7 +11126,7 @@ export const dumpZhTW = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - 你好",
-                      "こんばんは (tr(こんばんは)) - 晚上好",
+                      "こんばんは (tr(こんばんわ)) - 晚上好",
                     ],
                   },
                   id: "74b4ead4-2226-5ad1-bc41-f6e74a78daf8",

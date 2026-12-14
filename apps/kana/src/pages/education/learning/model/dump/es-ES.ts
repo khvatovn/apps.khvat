@@ -10786,7 +10786,7 @@ export const dumpEsES = {
           expanded_title: "Información",
           icon: "60466bc2-00e9-4920-ab2a-d65be847ab19.jpg",
           id: "8b220dd4-a656-4fb2-b198-7094bae63575",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longVowels",
           lesson_order: 23,
           minimum_version: "2.5.0",
@@ -10972,7 +10972,7 @@ export const dumpEsES = {
                   block_order: 2,
                   content: {
                     rules: [
-                      "わたしは がくせい です (tr(わたしは) tr(がくせい) tr(です)) - Soy estudiante.",
+                      "わたしは がくせい です (tr(わたしわ) tr(がくせい) tr(です)) - Soy estudiante.",
                     ],
                   },
                   id: "5e64ce3a-9a16-5513-bf9b-9d67d631a9ee",
@@ -10993,7 +10993,7 @@ export const dumpEsES = {
           expanded_title: "Información",
           icon: "35170a20-86ba-4c4e-bd01-d9be0d008026.jpg",
           id: "8b9b4b5e-f8c4-4b7b-b8c8-00ade4caff7a",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T15:04:08.000Z",
           lesson_key: "alphabet/hiragana&longConsonants",
           lesson_order: 24,
           minimum_version: "2.5.0",
@@ -11133,7 +11133,7 @@ export const dumpEsES = {
                   content: {
                     rules: [
                       "こんにちは (tr(こんにちわ)) - hola",
-                      "こんばんは (tr(こんばんは)) - buenas noches",
+                      "こんばんは (tr(こんばんわ)) - buenas noches",
                     ],
                   },
                   id: "c272c86b-32cb-504a-b309-6f8d95700982",
