@@ -188,6 +188,7 @@ const wrapperQuestionGenerate = ({
         addedHiraganaLetters: addedHiraganaLetters,
         addedKatakanaLetters: addedKatakanaLetters,
         questionKanaTemplate: [questionKana, answersKana],
+        transliterations,
       });
 
       if (question) {

@@ -21,6 +21,18 @@ interface questionGenerateMatchingPairsProps {
 
 const PAIRS_COUNT = 3;
 
+const pickWords = (words: Word[], transliterations: number) => {
+  const picked = new Map<string, Word>();
+
+  for (const word of shuffleArray(words)) {
+    const transliteration = transliterateByIndex(word.kana, transliterations);
+    if (!picked.has(transliteration)) picked.set(transliteration, word);
+    if (picked.size === PAIRS_COUNT) break;
+  }
+
+  return [...picked].map(([transliteration, word]) => ({ word, transliteration }));
+};
+
 const questionGenerateMatchingPairs = ({
   katakanaWords,
   hiraganaWords,
@@ -32,17 +44,18 @@ const questionGenerateMatchingPairs = ({
   const other = kana === Kana.Hiragana ? katakanaWords : hiraganaWords;
   const otherKana = kana === Kana.Hiragana ? Kana.Katakana : Kana.Hiragana;
 
-  const questionKana = preferred.length >= PAIRS_COUNT ? kana : otherKana;
-  const words = preferred.length >= PAIRS_COUNT ? preferred : other;
+  const preferredWords = pickWords(preferred, transliterations);
+  const isPreferred = preferredWords.length === PAIRS_COUNT;
+
+  const questionKana = isPreferred ? kana : otherKana;
+  const words = isPreferred ? preferredWords : pickWords(other, transliterations);
 
   if (words.length < PAIRS_COUNT) return null;
 
-  const kanaElements = shuffleArray(words).slice(0, PAIRS_COUNT);
-
-  const wordsPairs = kanaElements.map((item) => ({
-    kana: item.kana,
-    translate: item?.[lang as "en"],
-    transliteration: transliterateByIndex(item.kana, transliterations),
+  const wordsPairs = words.map(({ word, transliteration }) => ({
+    kana: word.kana,
+    translate: word[lang],
+    transliteration,
   }));
 
   return {

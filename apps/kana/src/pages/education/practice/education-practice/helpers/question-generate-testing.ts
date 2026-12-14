@@ -5,6 +5,7 @@ import {
   PracticeQuestion,
 } from "@/pages/education/practice/education-practice/lib/types/questions";
 import { Kana, PracticeType } from "@/shared/constants/kana";
+import { uniqueBy } from "@/shared/helpers/array";
 import { shuffleArray } from "@/shared/helpers/letters";
 
 interface questionGenerateTestingProps {
@@ -15,6 +16,8 @@ interface questionGenerateTestingProps {
   addedKatakanaLetters: string[];
 
   questionKanaTemplate: Kana[];
+
+  transliterations: number;
 }
 
 const getQuestion = (
@@ -29,9 +32,14 @@ const getQuestion = (
   return filtered[Math.floor(Math.random() * filtered.length)];
 };
 
-const getAnswers = (availableAnswerLetters: ILetter[], answer: ILetter): ILetter[] => {
-  const wrongAnswers = shuffleArray(
-    availableAnswerLetters.filter((letter) => answer.id !== letter.id),
+const getAnswers = (
+  availableAnswerLetters: ILetter[],
+  answer: ILetter,
+  getKey: (letter: ILetter) => string,
+): ILetter[] => {
+  const wrongAnswers = uniqueBy(
+    shuffleArray(availableAnswerLetters.filter((letter) => getKey(letter) !== getKey(answer))),
+    getKey,
   ).slice(0, 3);
 
   return shuffleArray([...wrongAnswers, answer]);
@@ -43,6 +51,7 @@ const questionGenerateTesting = ({
   addedHiraganaLetters,
   addedKatakanaLetters,
   questionKanaTemplate,
+  transliterations,
 }: questionGenerateTestingProps): Maybe<PracticeQuestion[PracticeType.Testing]> => {
   if (questionKanaTemplate.length !== 2) return null;
 
@@ -91,7 +100,11 @@ const questionGenerateTesting = ({
 
   if (!questionLetter) return null;
 
-  const answersLetters = getAnswers(availableAnswerLetters, questionLetter);
+  const hasRomaji = questionKanaTemplate.includes(Kana.Romaji);
+  const getKey = (letter: ILetter) =>
+    hasRomaji ? letter.transliterations[transliterations] : letter.id;
+
+  const answersLetters = getAnswers(availableAnswerLetters, questionLetter, getKey);
 
   const question: PracticeQuestion[PracticeType.Testing] = {
     question: questionLetter,
