@@ -126,6 +126,10 @@ function buildTable(system: Transliteration): KanaTable {
       ふぉ: "fo",
       てぃ: "ti",
       とぅ: "tu",
+      どぅ: "du",
+      しぇ: "she",
+      ちぇ: "che",
+      じぇ: "je",
       でぃ: "di",
       でゅ: "dyu",
       うぃ: "wi",
@@ -191,6 +195,11 @@ function buildTable(system: Transliteration): KanaTable {
       ふぉ: "fo",
       てぃ: "ti",
       とぅ: "tu",
+      でぃ: "di",
+      どぅ: "du",
+      しぇ: "sye",
+      ちぇ: "tye",
+      じぇ: "zye",
       ゔぁ: "va",
       ゔぃ: "vi",
       ゔ: "vu",
@@ -251,6 +260,11 @@ function buildTable(system: Transliteration): KanaTable {
       ふぉ: "fo",
       てぃ: "ti",
       とぅ: "tu",
+      でぃ: "di",
+      どぅ: "du",
+      しぇ: "sye",
+      ちぇ: "tye",
+      じぇ: "zye",
       ゔぁ: "va",
       ゔぃ: "vi",
       ゔ: "vu",
@@ -398,6 +412,11 @@ function buildTable(system: Transliteration): KanaTable {
     ふぉ: "фо",
     てぃ: "ти",
     とぅ: "ту",
+    でぃ: "ди",
+    どぅ: "ду",
+    しぇ: "сэ",
+    ちぇ: "тэ",
+    じぇ: "дзэ",
     ゔぁ: "ва",
     ゔぃ: "ви",
     ゔ: "ву",
@@ -568,7 +587,7 @@ function chouonVowel(baseVowel: string, system: Transliteration): string {
     const map: Record<string, string> = { a: "а", i: "и", u: "у", e: "э", o: "о" };
     return map[baseVowel] ?? "";
   }
-  return baseVowel; // plain Latin vowel; contraction handled later
+  return baseVowel;
 }
 
 function assemble(tokens: Token[], system: Transliteration): string {
@@ -604,25 +623,7 @@ function assemble(tokens: Token[], system: Transliteration): string {
 
     if (tok.type === "chouon") {
       if (!lastVowel) continue;
-      if (system === "polivanovSystem") {
-        // Polivanov: just repeat the plain Cyrillic vowel
-        parts.push(chouonVowel(lastVowel, system));
-      } else {
-        // Latin systems: replace the last vowel in the previous part
-        // with its macron/circumflex version (handles ī, ē too)
-        const accentMap =
-          system === "hepburn"
-            ? { a: "ā", i: "ī", u: "ū", e: "ē", o: "ō" }
-            : { a: "â", i: "î", u: "û", e: "ê", o: "ô" };
-        const accented = accentMap[lastVowel as keyof typeof accentMap];
-        if (accented && parts.length > 0) {
-          const last = parts[parts.length - 1];
-          const idx = last.lastIndexOf(lastVowel);
-          if (idx !== -1) {
-            parts[parts.length - 1] = last.substring(0, idx) + accented + last.substring(idx + 1);
-          }
-        }
-      }
+      parts.push(chouonVowel(lastVowel, system));
       // lastVowel stays the same (extending the same vowel)
       continue;
     }
@@ -645,37 +646,7 @@ function findNextMora(tokens: Token[], from: number): MoraToken | undefined {
 }
 
 // ---------------------------------------------------------------------------
-// 5. Long vowel contraction (Hepburn: macron, Kunrei/Nihon: circumflex)
-//    Only for aa→ā, uu→ū, oo→ō, ou→ō. NOT ii, NOT ei.
-// ---------------------------------------------------------------------------
-
-function applyLongVowels(text: string, system: Transliteration): string {
-  if (system === "polivanovSystem") return text; // no contraction
-
-  const useMacron = system === "hepburn";
-  const map: Record<string, string> = useMacron
-    ? { ou: "ō", oo: "ō", uu: "ū", aa: "ā" }
-    : { ou: "ô", oo: "ô", uu: "û", aa: "â" };
-
-  let result = "";
-  let i = 0;
-  while (i < text.length) {
-    if (i + 1 < text.length) {
-      const pair = text[i] + text[i + 1];
-      if (map[pair]) {
-        result += map[pair];
-        i += 2;
-        continue;
-      }
-    }
-    result += text[i];
-    i++;
-  }
-  return result;
-}
-
-// ---------------------------------------------------------------------------
-// 6. Main entry point
+// 5. Main entry point
 // ---------------------------------------------------------------------------
 
 export const kana2transliteration = (kana: string, system: Transliteration): string => {
@@ -687,6 +658,5 @@ export const kana2transliteration = (kana: string, system: Transliteration): str
 
   const table = buildTable(system);
   const tokens = tokenize(normalized, table, system);
-  const raw = assemble(tokens, system);
-  return applyLongVowels(raw, system);
+  return assemble(tokens, system);
 };

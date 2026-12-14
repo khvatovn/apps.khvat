@@ -44,32 +44,32 @@ describe("Hepburn (Modified Hepburn)", () => {
     expect(kana2transliteration("おちゃ", "hepburn")).toBe("ocha");
   });
 
-  it("11. しょ→sho + долгая: しょうゆ → shōyu", () => {
-    expect(kana2transliteration("しょうゆ", "hepburn")).toBe("shōyu");
+  it("11. しょ→sho + долгая: しょうゆ → shouyu", () => {
+    expect(kana2transliteration("しょうゆ", "hepburn")).toBe("shouyu");
   });
 
-  it("12. きょ→kyo + долгая: きょうと → kyōto", () => {
-    expect(kana2transliteration("きょうと", "hepburn")).toBe("kyōto");
+  it("12. きょ→kyo + долгая: きょうと → kyouto", () => {
+    expect(kana2transliteration("きょうと", "hepburn")).toBe("kyouto");
   });
 
   it("13. じゃ→ja: じてんしゃ → jitensha", () => {
     expect(kana2transliteration("じてんしゃ", "hepburn")).toBe("jitensha");
   });
 
-  it("14. おう→ō: とうきょう → tōkyō", () => {
-    expect(kana2transliteration("とうきょう", "hepburn")).toBe("tōkyō");
+  it("14. おう→ou: とうきょう → toukyou", () => {
+    expect(kana2transliteration("とうきょう", "hepburn")).toBe("toukyou");
   });
 
-  it("15. おお→ō: おおさか → ōsaka", () => {
-    expect(kana2transliteration("おおさか", "hepburn")).toBe("ōsaka");
+  it("15. おお→oo: おおさか → oosaka", () => {
+    expect(kana2transliteration("おおさか", "hepburn")).toBe("oosaka");
   });
 
-  it("16. ちゅう→chū: ちゅうごく → chūgoku", () => {
-    expect(kana2transliteration("ちゅうごく", "hepburn")).toBe("chūgoku");
+  it("16. ちゅう→chuu: ちゅうごく → chuugoku", () => {
+    expect(kana2transliteration("ちゅうごく", "hepburn")).toBe("chuugoku");
   });
 
-  it("17. じゅう→jū + どう→dō: じゅうどう → jūdō", () => {
-    expect(kana2transliteration("じゅうどう", "hepburn")).toBe("jūdō");
+  it("17. じゅう→juu + どう→dou: じゅうどう → juudou", () => {
+    expect(kana2transliteration("じゅうどう", "hepburn")).toBe("juudou");
   });
 
   it("18. えい не стягивается: せんせい → sensei", () => {
@@ -84,8 +84,8 @@ describe("Hepburn (Modified Hepburn)", () => {
     expect(kana2transliteration("にっぽん", "hepburn")).toBe("nippon");
   });
 
-  it("21. っこ: がっこう → gakkō", () => {
-    expect(kana2transliteration("がっこう", "hepburn")).toBe("gakkō");
+  it("21. っこ: がっこう → gakkou", () => {
+    expect(kana2transliteration("がっこう", "hepburn")).toBe("gakkou");
   });
 
   it("22. っし→sshi: ざっし → zasshi", () => {
@@ -104,24 +104,24 @@ describe("Hepburn (Modified Hepburn)", () => {
     expect(kana2transliteration("きんえん", "hepburn")).toBe("kin'en");
   });
 
-  it("26. ん перед y → n': しんよう → shin'yō", () => {
-    expect(kana2transliteration("しんよう", "hepburn")).toBe("shin'yō");
+  it("26. ん перед y → n': しんよう → shin'you", () => {
+    expect(kana2transliteration("しんよう", "hepburn")).toBe("shin'you");
   });
 
   it("27. ん перед согласной: しんかんせん → shinkansen", () => {
     expect(kana2transliteration("しんかんせん", "hepburn")).toBe("shinkansen");
   });
 
-  it("28. Катакана + ー: コンピューター → konpyūtā", () => {
-    expect(kana2transliteration("コンピューター", "hepburn")).toBe("konpyūtā");
+  it("28. Катакана + ー: コンピューター → konpyuutaa", () => {
+    expect(kana2transliteration("コンピューター", "hepburn")).toBe("konpyuutaa");
   });
 
   it("29. Расширенная кана ファ: ファイル → fairu", () => {
     expect(kana2transliteration("ファイル", "hepburn")).toBe("fairu");
   });
 
-  it("30. Расширенная кана ティ + ー: パーティー → pātī", () => {
-    expect(kana2transliteration("パーティー", "hepburn")).toBe("pātī");
+  it("30. Расширенная кана ティ + ー: パーティー → paatii", () => {
+    expect(kana2transliteration("パーティー", "hepburn")).toBe("paatii");
   });
 });
 
@@ -167,32 +167,32 @@ describe("Kunrei-shiki", () => {
     expect(kana2transliteration("おちゃ", "kunreiShiki")).toBe("otya");
   });
 
-  it("11. しょ→syo: しょうゆ → syôyu", () => {
-    expect(kana2transliteration("しょうゆ", "kunreiShiki")).toBe("syôyu");
+  it("11. しょ→syo: しょうゆ → syouyu", () => {
+    expect(kana2transliteration("しょうゆ", "kunreiShiki")).toBe("syouyu");
   });
 
-  it("12. きょ→kyo: きょうと → kyôto", () => {
-    expect(kana2transliteration("きょうと", "kunreiShiki")).toBe("kyôto");
+  it("12. きょ→kyo: きょうと → kyouto", () => {
+    expect(kana2transliteration("きょうと", "kunreiShiki")).toBe("kyouto");
   });
 
   it("13. じゃ→zya: じてんしゃ → zitensya", () => {
     expect(kana2transliteration("じてんしゃ", "kunreiShiki")).toBe("zitensya");
   });
 
-  it("14. おう→ô: とうきょう → tôkyô", () => {
-    expect(kana2transliteration("とうきょう", "kunreiShiki")).toBe("tôkyô");
+  it("14. おう→ou: とうきょう → toukyou", () => {
+    expect(kana2transliteration("とうきょう", "kunreiShiki")).toBe("toukyou");
   });
 
-  it("15. おお→ô: おおさか → ôsaka", () => {
-    expect(kana2transliteration("おおさか", "kunreiShiki")).toBe("ôsaka");
+  it("15. おお→oo: おおさか → oosaka", () => {
+    expect(kana2transliteration("おおさか", "kunreiShiki")).toBe("oosaka");
   });
 
-  it("16. ちゅう→tyû: ちゅうごく → tyûgoku", () => {
-    expect(kana2transliteration("ちゅうごく", "kunreiShiki")).toBe("tyûgoku");
+  it("16. ちゅう→tyuu: ちゅうごく → tyuugoku", () => {
+    expect(kana2transliteration("ちゅうごく", "kunreiShiki")).toBe("tyuugoku");
   });
 
-  it("17. じゅう→zyû + どう→dô: じゅうどう → zyûdô", () => {
-    expect(kana2transliteration("じゅうどう", "kunreiShiki")).toBe("zyûdô");
+  it("17. じゅう→zyuu + どう→dou: じゅうどう → zyuudou", () => {
+    expect(kana2transliteration("じゅうどう", "kunreiShiki")).toBe("zyuudou");
   });
 
   it("18. えい не стягивается: せんせい → sensei", () => {
@@ -207,8 +207,8 @@ describe("Kunrei-shiki", () => {
     expect(kana2transliteration("にっぽん", "kunreiShiki")).toBe("nippon");
   });
 
-  it("21. っこ: がっこう → gakkô", () => {
-    expect(kana2transliteration("がっこう", "kunreiShiki")).toBe("gakkô");
+  it("21. っこ: がっこう → gakkou", () => {
+    expect(kana2transliteration("がっこう", "kunreiShiki")).toBe("gakkou");
   });
 
   it("22. っし→ssi: ざっし → zassi", () => {
@@ -227,8 +227,8 @@ describe("Kunrei-shiki", () => {
     expect(kana2transliteration("きんえん", "kunreiShiki")).toBe("kin'en");
   });
 
-  it("26. ん перед y → n': しんよう → sin'yô", () => {
-    expect(kana2transliteration("しんよう", "kunreiShiki")).toBe("sin'yô");
+  it("26. ん перед y → n': しんよう → sin'you", () => {
+    expect(kana2transliteration("しんよう", "kunreiShiki")).toBe("sin'you");
   });
 
   it("27. ん перед согласной: しんかんせん → sinkansen", () => {
@@ -243,8 +243,8 @@ describe("Kunrei-shiki", () => {
     expect(kana2transliteration("つづく", "kunreiShiki")).toBe("tuzuku");
   });
 
-  it("30. Катакана + ー: コンピューター → konpyûtâ", () => {
-    expect(kana2transliteration("コンピューター", "kunreiShiki")).toBe("konpyûtâ");
+  it("30. Катакана + ー: コンピューター → konpyuutaa", () => {
+    expect(kana2transliteration("コンピューター", "kunreiShiki")).toBe("konpyuutaa");
   });
 });
 
@@ -290,12 +290,12 @@ describe("Nihon-shiki", () => {
     expect(kana2transliteration("おちゃ", "nihonShiki")).toBe("otya");
   });
 
-  it("11. しょ→syo: しょうゆ → syôyu", () => {
-    expect(kana2transliteration("しょうゆ", "nihonShiki")).toBe("syôyu");
+  it("11. しょ→syo: しょうゆ → syouyu", () => {
+    expect(kana2transliteration("しょうゆ", "nihonShiki")).toBe("syouyu");
   });
 
-  it("12. きょ→kyo: きょうと → kyôto", () => {
-    expect(kana2transliteration("きょうと", "nihonShiki")).toBe("kyôto");
+  it("12. きょ→kyo: きょうと → kyouto", () => {
+    expect(kana2transliteration("きょうと", "nihonShiki")).toBe("kyouto");
   });
 
   it("13. ぢ→di (НЕ zi): ちぢむ → tidimu", () => {
@@ -322,28 +322,28 @@ describe("Nihon-shiki", () => {
     expect(kana2transliteration("ゑ", "nihonShiki")).toBe("we");
   });
 
-  it("19. おう→ô: とうきょう → tôkyô", () => {
-    expect(kana2transliteration("とうきょう", "nihonShiki")).toBe("tôkyô");
+  it("19. おう→ou: とうきょう → toukyou", () => {
+    expect(kana2transliteration("とうきょう", "nihonShiki")).toBe("toukyou");
   });
 
-  it("20. おお→ô: おおさか → ôsaka", () => {
-    expect(kana2transliteration("おおさか", "nihonShiki")).toBe("ôsaka");
+  it("20. おお→oo: おおさか → oosaka", () => {
+    expect(kana2transliteration("おおさか", "nihonShiki")).toBe("oosaka");
   });
 
-  it("21. ちゅう→tyû: ちゅうごく → tyûgoku", () => {
-    expect(kana2transliteration("ちゅうごく", "nihonShiki")).toBe("tyûgoku");
+  it("21. ちゅう→tyuu: ちゅうごく → tyuugoku", () => {
+    expect(kana2transliteration("ちゅうごく", "nihonShiki")).toBe("tyuugoku");
   });
 
-  it("22. じゅう→zyû + どう→dô: じゅうどう → zyûdô", () => {
-    expect(kana2transliteration("じゅうどう", "nihonShiki")).toBe("zyûdô");
+  it("22. じゅう→zyuu + どう→dou: じゅうどう → zyuudou", () => {
+    expect(kana2transliteration("じゅうどう", "nihonShiki")).toBe("zyuudou");
   });
 
   it("23. えい не стягивается: せんせい → sensei", () => {
     expect(kana2transliteration("せんせい", "nihonShiki")).toBe("sensei");
   });
 
-  it("24. っこ: がっこう → gakkô", () => {
-    expect(kana2transliteration("がっこう", "nihonShiki")).toBe("gakkô");
+  it("24. っこ: がっこう → gakkou", () => {
+    expect(kana2transliteration("がっこう", "nihonShiki")).toBe("gakkou");
   });
 
   it("25. っし→ssi: ざっし → zassi", () => {
@@ -358,16 +358,16 @@ describe("Nihon-shiki", () => {
     expect(kana2transliteration("きんえん", "nihonShiki")).toBe("kin'en");
   });
 
-  it("28. ん перед y → n': しんよう → sin'yô", () => {
-    expect(kana2transliteration("しんよう", "nihonShiki")).toBe("sin'yô");
+  it("28. ん перед y → n': しんよう → sin'you", () => {
+    expect(kana2transliteration("しんよう", "nihonShiki")).toBe("sin'you");
   });
 
   it("29. ん перед согласной: しんかんせん → sinkansen", () => {
     expect(kana2transliteration("しんかんせん", "nihonShiki")).toBe("sinkansen");
   });
 
-  it("30. Катакана + ー: コンピューター → konpyûtâ", () => {
-    expect(kana2transliteration("コンピューター", "nihonShiki")).toBe("konpyûtâ");
+  it("30. Катакана + ー: コンピューター → konpyuutaa", () => {
+    expect(kana2transliteration("コンピューター", "nihonShiki")).toBe("konpyuutaa");
   });
 });
 
@@ -519,5 +519,68 @@ describe("Одиночная を", () => {
   it("5. Катакана ヲ нормализуется к を", () => {
     expect(kana2transliteration("ヲ", "hepburn")).toBe("wo");
     expect(kana2transliteration("ヲ", "polivanovSystem")).toBe("во");
+  });
+});
+
+describe("Расширенная катакана: シェ, チェ, ジェ, ディ, ドゥ", () => {
+  it("1. Хэпбёрн", () => {
+    expect(kana2transliteration("シェフ", "hepburn")).toBe("shefu");
+    expect(kana2transliteration("チェリー", "hepburn")).toBe("cherii");
+    expect(kana2transliteration("プロジェクト", "hepburn")).toBe("purojekuto");
+    expect(kana2transliteration("メディア", "hepburn")).toBe("media");
+    expect(kana2transliteration("ヒンドゥー", "hepburn")).toBe("hinduu");
+  });
+
+  it("2. Кунрэй", () => {
+    expect(kana2transliteration("シェフ", "kunreiShiki")).toBe("syehu");
+    expect(kana2transliteration("チェリー", "kunreiShiki")).toBe("tyerii");
+    expect(kana2transliteration("プロジェクト", "kunreiShiki")).toBe("purozyekuto");
+    expect(kana2transliteration("メディア", "kunreiShiki")).toBe("media");
+    expect(kana2transliteration("ヒンドゥー", "kunreiShiki")).toBe("hinduu");
+  });
+
+  it("3. Нихон-сики", () => {
+    expect(kana2transliteration("シェフ", "nihonShiki")).toBe("syehu");
+    expect(kana2transliteration("チェリー", "nihonShiki")).toBe("tyerii");
+    expect(kana2transliteration("プロジェクト", "nihonShiki")).toBe("purozyekuto");
+    expect(kana2transliteration("メディア", "nihonShiki")).toBe("media");
+    expect(kana2transliteration("ヒンドゥー", "nihonShiki")).toBe("hinduu");
+  });
+
+  it("4. Поливанов", () => {
+    expect(kana2transliteration("シェフ", "polivanovSystem")).toBe("сэфу");
+    expect(kana2transliteration("チェリー", "polivanovSystem")).toBe("тэрии");
+    expect(kana2transliteration("プロジェクト", "polivanovSystem")).toBe("пуродзэкуто");
+    expect(kana2transliteration("メディア", "polivanovSystem")).toBe("мэдиа");
+    expect(kana2transliteration("ヒンドゥー", "polivanovSystem")).toBe("хиндуу");
+  });
+
+  it("5. После っ согласная удваивается", () => {
+    expect(kana2transliteration("ッチェ", "hepburn")).toBe("tche");
+    expect(kana2transliteration("ッジェ", "hepburn")).toBe("jje");
+    expect(kana2transliteration("ッチェ", "polivanovSystem")).toBe("ттэ");
+  });
+});
+
+describe("Долгие гласные записываются удвоением, без макронов", () => {
+  it("1. Хирагана: каждая буква видна в записи", () => {
+    expect(kana2transliteration("おばあさん", "hepburn")).toBe("obaasan");
+    expect(kana2transliteration("おばさん", "hepburn")).toBe("obasan");
+    expect(kana2transliteration("くうき", "hepburn")).toBe("kuuki");
+    expect(kana2transliteration("りょうり", "hepburn")).toBe("ryouri");
+    expect(kana2transliteration("おおきい", "hepburn")).toBe("ookii");
+  });
+
+  it("2. Катакана: ー повторяет предыдущую гласную", () => {
+    expect(kana2transliteration("ビール", "hepburn")).toBe("biiru");
+    expect(kana2transliteration("コーヒー", "hepburn")).toBe("koohii");
+    expect(kana2transliteration("メートル", "kunreiShiki")).toBe("meetoru");
+    expect(kana2transliteration("キューバ", "nihonShiki")).toBe("kyuuba");
+  });
+
+  it("3. ハロウィーン не сливается в долгую о", () => {
+    expect(kana2transliteration("ハロウィーン", "hepburn")).toBe("harowiin");
+    expect(kana2transliteration("ハロウィーン", "kunreiShiki")).toBe("harouiin");
+    expect(kana2transliteration("ハロウィーン", "nihonShiki")).toBe("harouiin");
   });
 });
