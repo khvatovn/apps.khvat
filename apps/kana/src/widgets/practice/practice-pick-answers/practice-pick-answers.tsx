@@ -11,7 +11,7 @@ import { OnSubmit } from "@/pages/education/practice/education-practice/lib/type
 import { useStatisticsContext } from "@/pages/kana/kana-table-list-page/model/hooks";
 import { Kana, KanaAlphabet, PracticeType, TEST_DELAY } from "@/shared/constants/kana";
 import { useFirstClickHandler } from "@/shared/helpers/firstClickHandler";
-import { getBaseRowFirstLetter, getRowLabel } from "@/shared/helpers/kana-letter";
+import { getTwinRowLabel } from "@/shared/helpers/kana-letter";
 import {
   useAnswerCardSize,
   ANSWER_CARDS_GAP,
@@ -37,7 +37,7 @@ const EducationPracticeSelectAnswers = React.memo<Props>(function EducationPract
 }) {
   const { cardSize, onLayout } = useAnswerCardSize();
   const { t } = useTranslation();
-  const { getRomaji } = useGetRomaji();
+  const { getRomaji, transliterations } = useGetRomaji();
   const { recalculateOnce } = useStatisticsContext();
   const { triggerHaptic } = useHaptic();
 
@@ -118,12 +118,10 @@ const EducationPracticeSelectAnswers = React.memo<Props>(function EducationPract
 
   const subTitle = useMemo(() => {
     const kanaText = t(`kana.${questionKana.toLowerCase()}`);
-    const rowFirstLetter = getBaseRowFirstLetter(question);
-    if (!rowFirstLetter) return kanaText;
+    const rowLabel = getTwinRowLabel(question, transliterations);
 
-    const rowLabel = getRowLabel(getRomaji(rowFirstLetter)).toUpperCase();
-    return `${kanaText} (${t("kana.row", { row: rowLabel })})`;
-  }, [questionKana, question, getRomaji, t]);
+    return rowLabel ? `${kanaText} (${t("kana.row", { row: rowLabel })})` : kanaText;
+  }, [questionKana, question, transliterations, t]);
 
   const getTextByKey = (answersKana: Kana, answer: ILetter) => {
     return answersKana === Kana.Hiragana

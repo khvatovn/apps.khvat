@@ -5,6 +5,7 @@ import {
   handakuon,
   handakuonFlatLettersId,
   ILetter,
+  lettersTableById,
   yoon,
   yoonFlatLettersId,
 } from "@nihongo/core/shared/data/lettersTable";
@@ -35,6 +36,22 @@ export const getBaseRowFirstLetter = (letter: ILetter): ILetter | undefined => {
   }
 
   return undefined;
+};
+
+const hasTransliterationTwin = (letter: ILetter, transliterations: number): boolean =>
+  Object.values(lettersTableById).some(
+    (item) =>
+      item.id !== letter.id &&
+      item.transliterations[transliterations] === letter.transliterations[transliterations],
+  );
+
+export const getTwinRowLabel = (letter: ILetter, transliterations: number): string | null => {
+  if (!hasTransliterationTwin(letter, transliterations)) return null;
+
+  const rowFirstLetter = getBaseRowFirstLetter(letter);
+  if (!rowFirstLetter) return null;
+
+  return getRowLabel(rowFirstLetter.transliterations[transliterations]).toUpperCase();
 };
 
 export const getRowFirstLetterById = (id: string): ILetter | undefined =>

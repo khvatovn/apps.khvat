@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { ColorsType, useThemeContext } from "@nihongo/core/shared/contexts/theme/theme-context";
 import { useTransliterationsContext } from "@nihongo/core/shared/contexts/transliteration/transliteration";
 import { ILetter } from "@nihongo/core/shared/data/lettersTable";
-import useGetRomaji from "@nihongo/core/shared/lib/i18n/hooks/useKey";
 import { Typography } from "@nihongo/core/shared/typography";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -17,7 +16,7 @@ import {
 } from "@/pages/education/practice/education-practice/lib/types/questions";
 import { useStatisticsContext } from "@/pages/kana/kana-table-list-page/model/hooks";
 import { Kana, KanaAlphabet, PracticeType } from "@/shared/constants/kana";
-import { getBaseRowFirstLetter, getRowLabel } from "@/shared/helpers/kana-letter";
+import { getTwinRowLabel } from "@/shared/helpers/kana-letter";
 import Header from "@/shared/ui/practice-header/practice-header";
 
 interface PracticeTypeKanaProps {
@@ -35,7 +34,6 @@ const PracticeTypeKana: React.FC<PracticeTypeKanaProps> = ({
 }) => {
   const { t } = useTranslation();
   const { colors } = useThemeContext();
-  const { getRomaji } = useGetRomaji();
 
   const styles = makeStyles(colors);
 
@@ -104,10 +102,8 @@ const PracticeTypeKana: React.FC<PracticeTypeKanaProps> = ({
   };
 
   const kanaText = key === "hi" ? t("kana.hiragana") : t("kana.katakana");
-  const rowFirstLetter = getBaseRowFirstLetter(symbol);
-  const subtitle = rowFirstLetter
-    ? `${kanaText} (${t("kana.row", { row: getRowLabel(getRomaji(rowFirstLetter)).toUpperCase() })})`
-    : kanaText;
+  const rowLabel = getTwinRowLabel(symbol, transliterations);
+  const subtitle = rowLabel ? `${kanaText} (${t("kana.row", { row: rowLabel })})` : kanaText;
 
   return (
     <View style={styles.container}>
