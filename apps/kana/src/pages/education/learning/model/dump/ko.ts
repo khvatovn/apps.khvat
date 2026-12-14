@@ -3893,7 +3893,7 @@ export const dumpKo = {
           expanded_title: "히라가나: tr:や, tr:ゆ, tr:よ",
           icon: "998d7b1d-3751-407b-8909-da9dc7983cdb.jpg",
           id: "f9870bb8-b248-462d-b4ae-17513deb8b2d",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T14:54:43.000Z",
           lesson_key: "alphabet/hiragana&ya",
           lesson_order: 9,
           minimum_version: "2.5.0",
@@ -4266,7 +4266,7 @@ export const dumpKo = {
                   block_order: 1,
                   content: {
                     sub_title: "히라가나",
-                    title: "tr:や, tr:よ, tr:ゆ",
+                    title: "tr:ゆ, tr:や, tr:よ",
                   },
                   id: "125cba2e-8f69-5088-add1-1d52c9ae6187",
                   type: "title",

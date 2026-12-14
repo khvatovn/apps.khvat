@@ -8918,7 +8918,7 @@ export const dumpFr = {
           expanded_title: "Katakana: tr:や, tr:ゆ, tr:よ",
           icon: "073066af-16d8-40c7-9b73-e9e75235fd1c.jpg",
           id: "b4b5ed37-1e85-4baa-ace8-3fe83573198a",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T14:54:43.000Z",
           lesson_key: "alphabet/katakana&ya",
           lesson_order: 19,
           minimum_version: "2.5.0",
@@ -9291,7 +9291,7 @@ export const dumpFr = {
                   block_order: 1,
                   content: {
                     sub_title: "Katakana",
-                    title: "tr:ヤ, tr:ユ, tr:ヨ",
+                    title: "tr:ヨ, tr:ヤ, tr:ユ",
                   },
                   id: "669ebe9e-937e-5fab-a566-482d1cac99dc",
                   type: "title",

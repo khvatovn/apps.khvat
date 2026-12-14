@@ -204,7 +204,7 @@ export const dumpPtBR = {
           expanded_title: "Hiragana: tr:あ, tr:い, tr:う, tr:え, tr:お",
           icon: "37a3d605-c9ea-4875-86b8-4acb1604c2a2.jpg",
           id: "1e35cfe7-283d-4938-8579-c4fb97adc076",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T14:54:43.000Z",
           lesson_key: "alphabet/hiragana&a",
           lesson_order: 2,
           minimum_version: "2.5.0",
@@ -703,7 +703,7 @@ export const dumpPtBR = {
                   block_order: 1,
                   content: {
                     sub_title: "Hiragana",
-                    title: "tr:い, tr:え, tr:う, tr:お, tr:あ",
+                    title: "tr:い, tr:お, tr:あ, tr:え, tr:う",
                   },
                   id: "62c70242-7bcb-5b0e-aebb-2cfcc0975d1f",
                   type: "title",

@@ -3893,7 +3893,7 @@ export const dumpPtPT = {
           expanded_title: "Hiragana: tr:や, tr:ゆ, tr:よ",
           icon: "998d7b1d-3751-407b-8909-da9dc7983cdb.jpg",
           id: "b50cdd01-eb15-4bb5-8820-75bcebc141ee",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T14:54:43.000Z",
           lesson_key: "alphabet/hiragana&ya",
           lesson_order: 9,
           minimum_version: "2.5.0",
@@ -4266,7 +4266,7 @@ export const dumpPtPT = {
                   block_order: 1,
                   content: {
                     sub_title: "Hiragana",
-                    title: "tr:ゆ, tr:や, tr:よ",
+                    title: "tr:や, tr:よ, tr:ゆ",
                   },
                   id: "82caaeb0-aae2-54ab-b7a7-6c68ede09e6e",
                   type: "title",

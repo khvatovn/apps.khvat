@@ -9846,7 +9846,7 @@ export const dumpEsMX = {
           expanded_title: "Katakana: tr:わ, tr:を, tr:ん",
           icon: "b57e394a-8e74-4700-9171-e9129bc4de2e.jpg",
           id: "964c8250-13ef-4b1c-8b76-80c4bed4de0b",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T14:54:43.000Z",
           lesson_key: "alphabet/katakana&wa",
           lesson_order: 21,
           minimum_version: "2.5.0",
@@ -10219,7 +10219,7 @@ export const dumpEsMX = {
                   block_order: 1,
                   content: {
                     sub_title: "Katakana",
-                    title: "tr:ヲ, tr:ン, tr:ワ",
+                    title: "tr:ワ, tr:ン, tr:ヲ",
                   },
                   id: "7700f871-72b7-5f75-9109-1a4befbfd67d",
                   type: "title",

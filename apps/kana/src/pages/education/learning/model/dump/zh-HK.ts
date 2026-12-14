@@ -3889,7 +3889,7 @@ export const dumpZhHK = {
           expanded_title: "平假名: tr:や, tr:ゆ, tr:よ",
           icon: "998d7b1d-3751-407b-8909-da9dc7983cdb.jpg",
           id: "3618882c-b9f5-4431-a6e0-9af14f3e6eda",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T14:54:43.000Z",
           lesson_key: "alphabet/hiragana&ya",
           lesson_order: 9,
           minimum_version: "2.5.0",
@@ -4262,7 +4262,7 @@ export const dumpZhHK = {
                   block_order: 1,
                   content: {
                     sub_title: "平假名",
-                    title: "tr:よ, tr:ゆ, tr:や",
+                    title: "tr:や, tr:よ, tr:ゆ",
                   },
                   id: "84816e68-8d47-5035-b750-afff5230477e",
                   type: "title",

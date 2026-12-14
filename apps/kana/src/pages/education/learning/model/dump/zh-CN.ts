@@ -8914,7 +8914,7 @@ export const dumpZhCN = {
           expanded_title: "片假名: tr:や, tr:ゆ, tr:よ",
           icon: "073066af-16d8-40c7-9b73-e9e75235fd1c.jpg",
           id: "8f55ef02-4c0d-419f-8807-ba95d095c342",
-          last_updated: "2026-11-03T11:11:55.76Z",
+          last_updated: "2026-12-14T14:54:43.000Z",
           lesson_key: "alphabet/katakana&ya",
           lesson_order: 19,
           minimum_version: "2.5.0",
@@ -9287,7 +9287,7 @@ export const dumpZhCN = {
                   block_order: 1,
                   content: {
                     sub_title: "片假名",
-                    title: "tr:ユ, tr:ヨ, tr:ヤ",
+                    title: "tr:ヨ, tr:ヤ, tr:ユ",
                   },
                   id: "d1577877-41cb-5d95-a6ee-9e6df88b6e0e",
                   type: "title",
