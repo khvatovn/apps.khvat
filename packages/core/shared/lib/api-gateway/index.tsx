@@ -14,6 +14,11 @@ const REQUEST_TIMEOUT = 60_000;
 const PROBE_CACHE_TTL = 30_000;
 
 type PingBody = { ok?: boolean; region?: string };
+
+const REGION_ALIASES: Record<string, string> = { my: "asia", jp: "asia", fi: "eu" };
+
+const sameRegion = (a: string, b: string): boolean =>
+  (REGION_ALIASES[a] ?? a) === (REGION_ALIASES[b] ?? b);
 export type ProbeResult = { ok: true; region: string; ms: number } | { ok: false };
 export type GatewayStatus = { url: string; region: string } & ProbeResult;
 
@@ -121,7 +126,7 @@ class ApiGatewayService {
     const [region, statuses] = await Promise.all([getTokenRegion(), this.probeAllCached()]);
     if (!region) return null;
 
-    return statuses.find((status) => status.ok && status.region === region)?.url ?? null;
+    return statuses.find((status) => status.ok && sameRegion(status.region, region))?.url ?? null;
   };
 
   forceSelect = async (url: string): Promise<boolean> => {
