@@ -365,6 +365,12 @@ const ChineseCN = {
     },
   },
   debug: {
+    profile: "服务器配置",
+    profileConfirmTitle: "切换到 {{profile}}？",
+    profileConfirmText: "您将退出账号，本地数据会被清除，应用将重新启动。",
+    devUnavailable: "开发服务器没有响应。请在此设备上开启 NetBird。",
+    profileUnavailable: "此配置的服务器没有响应。",
+    pinned: "手动选择",
     store: "商店",
     deviceId: "设备 ID",
     apiServers: "API 服务器",

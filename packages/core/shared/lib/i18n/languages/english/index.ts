@@ -374,6 +374,13 @@ const English = {
     },
   },
   debug: {
+    profile: "Server profile",
+    profileConfirmTitle: "Switch to {{profile}}?",
+    profileConfirmText:
+      "You will be signed out, local data will be erased, and the app will restart.",
+    devUnavailable: "Dev servers are not responding. Turn on NetBird on this device.",
+    profileUnavailable: "The servers of this profile are not responding.",
+    pinned: "selected manually",
     store: "Store",
     deviceId: "Device ID",
     apiServers: "API Servers",

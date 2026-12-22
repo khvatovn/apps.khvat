@@ -382,6 +382,13 @@ const SpanishES = {
     },
   },
   debug: {
+    profile: "Perfil de servidores",
+    profileConfirmTitle: "¿Cambiar a {{profile}}?",
+    profileConfirmText:
+      "Se cerrará tu sesión, se borrarán los datos locales y la app se reiniciará.",
+    devUnavailable: "Los servidores dev no responden. Activa NetBird en este dispositivo.",
+    profileUnavailable: "Los servidores de este perfil no responden.",
+    pinned: "elegido manualmente",
     store: "Tienda",
     deviceId: "ID del dispositivo",
     apiServers: "Servidores API",

@@ -29,8 +29,8 @@ export const saveTokens = async (access: string, refresh: string) => {
   notifyAuthChange();
 };
 
-export const clearTokens = async () => {
+export const clearTokens = async ({ notify = true }: { notify?: boolean } = {}) => {
   await AsyncStorage.multiRemove([ACCESS_TOKEN, REFRESH_TOKEN]);
 
-  notifyAuthChange();
+  if (notify) notifyAuthChange();
 };

@@ -370,6 +370,12 @@ const Korean = {
     },
   },
   debug: {
+    profile: "서버 프로필",
+    profileConfirmTitle: "{{profile}}(으)로 전환할까요?",
+    profileConfirmText: "계정에서 로그아웃되고 기기 데이터가 삭제되며 앱이 다시 시작됩니다.",
+    devUnavailable: "개발 서버가 응답하지 않습니다. 이 기기에서 NetBird를 켜세요.",
+    profileUnavailable: "이 프로필의 서버가 응답하지 않습니다.",
+    pinned: "직접 선택됨",
     store: "스토어",
     deviceId: "기기 ID",
     apiServers: "API 서버",

@@ -379,6 +379,13 @@ const Italian = {
     },
   },
   debug: {
+    profile: "Profilo server",
+    profileConfirmTitle: "Passare a {{profile}}?",
+    profileConfirmText:
+      "Verrai disconnesso, i dati locali saranno cancellati e l'app si riavvierà.",
+    devUnavailable: "I server dev non rispondono. Attiva NetBird su questo dispositivo.",
+    profileUnavailable: "I server di questo profilo non rispondono.",
+    pinned: "scelto manualmente",
     store: "Store",
     deviceId: "ID dispositivo",
     apiServers: "Server API",

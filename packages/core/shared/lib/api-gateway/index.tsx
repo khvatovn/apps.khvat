@@ -3,11 +3,14 @@ import React, { ReactNode, useEffect, useState } from "react";
 import {
   API_GATEWAY_CUSTOM,
   API_GATEWAY_LAST_GOOD,
+  API_GATEWAY_PINNED,
 } from "@nihongo/core/shared/constants/storageKeys";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AppState } from "react-native";
 
 import { getTokenRegion } from "../auth/claims";
+
+import { ApiProfile, getProfileGateways, readApiProfile } from "./profile";
 
 const PING_TIMEOUT = 4_000;
 const REQUEST_TIMEOUT = 60_000;
@@ -38,24 +41,21 @@ class ApiGatewayService {
   // * Кэш последнего опроса всех gateway — probeAll ходит в сеть по всем url сразу
   private _probeCache: { at: number; statuses: Promise<GatewayStatus[]> } | null = null;
 
+  private _profile: ApiProfile = "prod";
+
+  private _pinned: string | null = null;
+
   constructor() {}
 
   // * Получение активного, выбранного gateway
   getCurrentGateway = (): string | null => this._current;
 
   // * Получение только base gateways (из .env)
-  getBaseGateways = (): string[] =>
-    String(process.env.NIHONGO_API_GATEWAY ?? "")
-      .replace(/^\s*\[/, "")
-      .replace(/\]\s*$/, "")
-      .split(",")
-      .map((entry) =>
-        entry
-          .trim()
-          .replace(/^['"]|['"]$/g, "")
-          .replace(/\/+$/, ""),
-      )
-      .filter((url) => /^https?:\/\//.test(url));
+  getBaseGateways = (): string[] => getProfileGateways(this._profile);
+
+  getProfile = (): ApiProfile => this._profile;
+
+  getPinnedGateway = (): string | null => this._pinned;
 
   // * Получение всех gateways в формате [url1, url2, url3], и добавленных пользователем, и base
   getAllGateways = (): string[] => [
@@ -115,7 +115,8 @@ class ApiGatewayService {
       return this._probeCache.statuses;
     }
 
-    const statuses = this.probeAll(this.getAllGateways());
+    const urls = [...new Set([...(this._pinned ? [this._pinned] : []), ...this.getBaseGateways()])];
+    const statuses = this.probeAll(urls);
     this._probeCache = { at: now, statuses };
 
     return statuses;
@@ -123,6 +124,7 @@ class ApiGatewayService {
 
   // * Шлюз региона, в котором лежат данные пользователя (регион берётся из клейма токена)
   resolveUserGateway = async (): Promise<string | null> => {
+    await this.loadCustomGateways();
     const [region, statuses] = await Promise.all([getTokenRegion(), this.probeAllCached()]);
     if (!region) return null;
 
@@ -132,11 +134,20 @@ class ApiGatewayService {
   forceSelect = async (url: string): Promise<boolean> => {
     try {
       await this.ping(url);
-      this.setCurrent(url);
+      await this.pin(url);
       return true;
     } catch {
       return false;
     }
+  };
+
+  private pin = async (url: string | null): Promise<void> => {
+    this._pinned = url;
+    this._probeCache = null;
+    if (url) this._current = url;
+
+    if (url) await AsyncStorage.setItem(API_GATEWAY_PINNED, url);
+    else await AsyncStorage.removeItem(API_GATEWAY_PINNED);
   };
 
   // * Выбирает gateway заново, например если текущей умер
@@ -144,8 +155,10 @@ class ApiGatewayService {
     if (!this._selection) {
       const runSelection = async (exclude?: string): Promise<string> => {
         await this.loadCustomGateways();
-        const fastest = await this.selectFastest(this.getAllGateways(), exclude);
-        return this.setCurrent(fastest);
+        if (this._pinned) return this.setCurrent(this._pinned);
+
+        const fastest = await this.selectFastest(this.getBaseGateways(), exclude);
+        return this.setCurrent(this._pinned ?? fastest);
       };
 
       this._selection = runSelection(exclude).finally(() => {
@@ -163,6 +176,8 @@ class ApiGatewayService {
 
   // * Достаёт из localStorage все api gateway
   private readCustomGateways = async (): Promise<void> => {
+    this._profile = await readApiProfile();
+    this._pinned = await AsyncStorage.getItem(API_GATEWAY_PINNED);
     const raw = await AsyncStorage.getItem(API_GATEWAY_CUSTOM);
     this._customGateways = raw ? (JSON.parse(raw) as string[]) : [];
   };
@@ -177,7 +192,9 @@ class ApiGatewayService {
     return this._customGatewaysLoading;
   };
 
-  autoSelect = (): Promise<string> => {
+  autoSelect = async (): Promise<string> => {
+    await this.loadCustomGateways();
+    await this.pin(null);
     this._current = null;
     return this.reselect();
   };
@@ -215,6 +232,7 @@ class ApiGatewayService {
     this._customGateways = this._customGateways.filter((gateway) => gateway !== url);
     await this.saveCustomGateways();
 
+    if (this._pinned === url) await this.pin(null);
     if (this._current === url) this._current = null;
 
     return this.getAllGateways();
@@ -235,12 +253,17 @@ class ApiGatewayService {
       await this.loadCustomGateways();
 
       const lastGood = await AsyncStorage.getItem(API_GATEWAY_LAST_GOOD);
-      return lastGood && this.getAllGateways().includes(lastGood) ? lastGood : null;
+      return lastGood && this.getBaseGateways().includes(lastGood) ? lastGood : null;
     };
 
     const lastGood = await readLastGood();
 
     if (this._current) return this._current;
+
+    if (this._pinned) {
+      this._current = this._pinned;
+      return this._pinned;
+    }
 
     if (lastGood) {
       this._current = lastGood;
@@ -278,7 +301,7 @@ class ApiGatewayService {
     const timeout = options?.timeout ?? REQUEST_TIMEOUT;
     const base = await this.ensureSelected();
 
-    const allowFailover = options?.failover !== false;
+    const allowFailover = options?.failover !== false && !this._pinned;
 
     const isIdempotent = (method: string = "GET"): boolean =>
       ["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase());
@@ -308,6 +331,8 @@ export const forceSelect = apiGatewayService.forceSelect;
 export const getAllGateways = apiGatewayService.getAllGateways;
 export const getCurrentGateway = apiGatewayService.getCurrentGateway;
 export const getBaseGateways = apiGatewayService.getBaseGateways;
+export const getApiProfile = apiGatewayService.getProfile;
+export const getPinnedGateway = apiGatewayService.getPinnedGateway;
 export const removeCustomGateway = apiGatewayService.removeCustomGateway;
 export const probeGateway = apiGatewayService.probeGateway;
 export const apiFetch = apiGatewayService.apiFetch;

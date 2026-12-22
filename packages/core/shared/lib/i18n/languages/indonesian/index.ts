@@ -374,6 +374,13 @@ const Indonesian = {
     },
   },
   debug: {
+    profile: "Profil server",
+    profileConfirmTitle: "Beralih ke {{profile}}?",
+    profileConfirmText:
+      "Anda akan keluar dari akun, data lokal dihapus, dan aplikasi dimulai ulang.",
+    devUnavailable: "Server dev tidak merespons. Aktifkan NetBird di perangkat ini.",
+    profileUnavailable: "Server profil ini tidak merespons.",
+    pinned: "dipilih manual",
     store: "Toko",
     deviceId: "ID Perangkat",
     apiServers: "Server API",

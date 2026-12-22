@@ -380,6 +380,13 @@ const French = {
     },
   },
   debug: {
+    profile: "Profil de serveurs",
+    profileConfirmTitle: "Passer à {{profile}} ?",
+    profileConfirmText:
+      "Vous serez déconnecté, les données locales seront effacées et l'application redémarrera.",
+    devUnavailable: "Les serveurs dev ne répondent pas. Activez NetBird sur cet appareil.",
+    profileUnavailable: "Les serveurs de ce profil ne répondent pas.",
+    pinned: "choisi manuellement",
     store: "Magasin",
     deviceId: "ID de l'appareil",
     apiServers: "Serveurs API",

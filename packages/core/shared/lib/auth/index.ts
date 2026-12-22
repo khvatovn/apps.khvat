@@ -10,6 +10,15 @@ import {
 
 export { clearTokens, getAccessToken, getRefreshToken, saveTokens, subscribeToAuthChange };
 
+export const withTimeout = <T>(promise: Promise<T>, timeout: number): Promise<T> => {
+  let timer: ReturnType<typeof setTimeout>;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("timeout")), timeout);
+  });
+
+  return Promise.race([promise, expired]).finally(() => clearTimeout(timer));
+};
+
 let refreshing: Promise<string | null> | null = null;
 
 export const refreshAccessToken = (): Promise<string | null> => {
@@ -39,6 +48,7 @@ export const refreshAccessToken = (): Promise<string | null> => {
       if (!res.ok) return null;
 
       const data = await res.json();
+      if ((await getRefreshToken()) !== refresh) return null;
       await saveTokens(data.access_token, data.refresh_token);
       return data.access_token as string;
     } catch {
@@ -89,20 +99,24 @@ export const authFetch = (
 ): Promise<Response> =>
   sendWithTokenRefresh((token) => apiFetch(path, withAuth(init, token), options));
 
-export const logout = async (): Promise<void> => {
+export const logout = async ({
+  timeout,
+  notify = true,
+}: { timeout?: number; notify?: boolean } = {}): Promise<void> => {
   const refresh = await getRefreshToken();
   try {
     if (refresh) {
-      await authFetch("/api/v2/auth/logout", {
+      const request = authFetch("/api/v2/auth/logout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refresh_token: refresh }),
       });
+      await (timeout ? withTimeout(request, timeout) : request);
     }
   } catch {
     console.log("error auth/logout");
   } finally {
-    await clearTokens();
+    await clearTokens({ notify });
   }
 };
 

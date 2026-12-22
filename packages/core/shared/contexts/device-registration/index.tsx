@@ -8,7 +8,7 @@ import {
   NOTIFICATION_TOKEN,
   PENDING_SIGN_OUT,
 } from "@nihongo/core/shared/constants/storageKeys";
-import { getAccessToken, subscribeToAuthChange } from "@nihongo/core/shared/lib/auth";
+import { getAccessToken, subscribeToAuthChange, withTimeout } from "@nihongo/core/shared/lib/auth";
 import {
   NotificationPermission,
   useNotificationsContext,
@@ -82,6 +82,13 @@ async function sendSignOut(): Promise<boolean> {
 
   await AsyncStorage.removeItem(PENDING_SIGN_OUT);
   return true;
+}
+
+export async function signOutDevice(timeout: number): Promise<void> {
+  if (!(await AsyncStorage.getItem(DEVICE_ID))) return;
+
+  await AsyncStorage.setItem(PENDING_SIGN_OUT, "true");
+  await withTimeout(sendSignOut(), timeout).catch(() => {});
 }
 
 async function retryPendingSignOut() {

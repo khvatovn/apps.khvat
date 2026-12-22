@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 
 import SettingItem from "@nihongo/core/entities/setting/setting-item/setting-item";
 import SettingsSection from "@nihongo/core/entities/setting/setting-section/settings-section";
+import { useSwitchProfile } from "@nihongo/core/features/settings/lib/use-switch-profile";
 import { isIOS } from "@nihongo/core/shared/constants/platformUtil";
 import {
   APP_THEME,
@@ -11,6 +12,8 @@ import {
   PROMOTION_TELEGRAM_KEY,
   REVIEW_KEY,
 } from "@nihongo/core/shared/constants/storageKeys";
+import { useModal } from "@nihongo/core/shared/contexts/modal/modal-context";
+import { ConfirmationModal } from "@nihongo/core/shared/contexts/modal/presets/confirmation";
 import { useRemoteConfig } from "@nihongo/core/shared/contexts/remote-config/remote-config-context";
 import { useResetApp } from "@nihongo/core/shared/contexts/reset-context/reset-context";
 import { ColorsType, useThemeContext } from "@nihongo/core/shared/contexts/theme/theme-context";
@@ -20,13 +23,20 @@ import {
   ensureSelected,
   forceSelect,
   getAllGateways,
+  getApiProfile,
   getCurrentGateway,
   getBaseGateways,
+  getPinnedGateway,
   probeGateway,
   ProbeResult,
   removeCustomGateway,
   resolveUserGateway,
 } from "@nihongo/core/shared/lib/api-gateway";
+import {
+  ApiProfile,
+  getProfileGateways,
+  hasDevProfile,
+} from "@nihongo/core/shared/lib/api-gateway/profile";
 import { Typography } from "@nihongo/core/shared/typography";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -50,6 +60,8 @@ import {
   View,
 } from "react-native";
 import { z } from "zod";
+
+const PROFILES: ApiProfile[] = ["prod", "dev"];
 
 type RowStatus = "connecting" | "failed";
 
@@ -88,6 +100,12 @@ const DebugInfo: React.FC = () => {
   const [rowStatus, setRowStatus] = useState<Record<string, RowStatus>>({});
   const [probes, setProbes] = useState<Record<string, ProbeResult>>({});
   const [newHost, setNewHost] = useState("");
+  const [pinned, setPinned] = useState<string | null>(getPinnedGateway());
+  const [profile, setProfile] = useState<ApiProfile>(getApiProfile());
+  const [switchingTo, setSwitchingTo] = useState<ApiProfile | null>(null);
+
+  const { showModal, hideModal } = useModal();
+  const switchProfile = useSwitchProfile();
 
   const [userServer, setUserServer] = useState<string | null>(null);
 
@@ -125,6 +143,8 @@ const DebugInfo: React.FC = () => {
     ensureSelected()
       .then((url: string) => {
         setActiveGateway(url);
+        setPinned(getPinnedGateway());
+        setProfile(getApiProfile());
         const all = getAllGateways();
         setGateways(all);
         runProbes(all);
@@ -137,7 +157,7 @@ const DebugInfo: React.FC = () => {
   }, [isVisible, runProbes]);
 
   const selectServer = async (url: string) => {
-    if (url === getCurrentGateway()) return;
+    if (url === getPinnedGateway()) return;
     setRowStatus((prev) => ({ ...prev, [url]: "connecting" }));
 
     const ok = await forceSelect(url);
@@ -148,7 +168,10 @@ const DebugInfo: React.FC = () => {
       else next[url] = "failed";
       return next;
     });
-    if (ok) setActiveGateway(getCurrentGateway());
+    if (ok) {
+      setActiveGateway(getCurrentGateway());
+      setPinned(getPinnedGateway());
+    }
     probeOne(url);
   };
 
@@ -160,6 +183,7 @@ const DebugInfo: React.FC = () => {
     } catch {
       console.log("setActiveGateway error");
     }
+    setPinned(getPinnedGateway());
   };
 
   const addHost = async () => {
@@ -168,6 +192,9 @@ const DebugInfo: React.FC = () => {
       setGateways(list);
       setNewHost("");
       runProbes(list);
+
+      const added = list.find((url) => !gateways.includes(url));
+      if (added) await selectServer(added);
     } catch {
       console.log("error addCustomGateway");
     }
@@ -185,7 +212,45 @@ const DebugInfo: React.FC = () => {
       delete next[url];
       return next;
     });
-    setActiveGateway(getCurrentGateway());
+    setPinned(getPinnedGateway());
+    setActiveGateway(await ensureSelected().catch(() => null));
+  };
+
+  const confirmSwitchProfile = async (next: ApiProfile) => {
+    if (next === profile || switchingTo) return;
+    setSwitchingTo(next);
+
+    const probed = await Promise.all(getProfileGateways(next).map(probeGateway));
+    const isReachable = probed.some((probe) => probe.ok);
+
+    const warnings = [t("debug.profileConfirmText")];
+    if (!isReachable) {
+      warnings.unshift(t(next === "dev" ? "debug.devUnavailable" : "debug.profileUnavailable"));
+    }
+
+    showModal({
+      closeOnBackdrop: false,
+      onClose: () => {},
+      content: (
+        <ConfirmationModal
+          title={t("debug.profileConfirmTitle", { profile: next })}
+          subtitle={warnings.join("\n\n")}
+          cancelText={t("alert.cancel")}
+          confirmText={t("alert.confirm")}
+          onConfirm={() => {
+            hideModal();
+            switchProfile(next).catch((error) => {
+              console.log("error switchProfile", error);
+              setSwitchingTo(null);
+            });
+          }}
+          onCancel={() => {
+            hideModal();
+            setSwitchingTo(null);
+          }}
+        />
+      ),
+    });
   };
 
   const envGateways = getBaseGateways();
@@ -285,6 +350,33 @@ const DebugInfo: React.FC = () => {
           />
 
           <View style={styles.gateways}>
+            {hasDevProfile() && (
+              <View style={styles.profiles}>
+                <Text style={styles.label}>{t("debug.profile")}</Text>
+                {PROFILES.map((item) => {
+                  const color = item === profile ? colors.BgAccent : colors.TextSecondary;
+
+                  return (
+                    <Pressable
+                      key={item}
+                      disabled={switchingTo !== null}
+                      onPress={() => confirmSwitchProfile(item)}
+                      style={styles.serverRow}
+                    >
+                      {switchingTo === item ? (
+                        <ActivityIndicator size="small" color={colors.BgAccent} />
+                      ) : (
+                        <Text style={[styles.value, { color }]}>
+                          {item === profile ? "●" : "○"}
+                        </Text>
+                      )}
+                      <Text style={[styles.value, { color }]}>{item}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
+
             <Text style={styles.label}>{t("debug.apiServers")}</Text>
 
             {gateways.map((url: string) => {
@@ -307,6 +399,8 @@ const DebugInfo: React.FC = () => {
               else if (!probe) meta = t("debug.pinging");
               else if (!probe.ok) meta = t("debug.unreachable");
               else meta = `${probe.region} · ${probe.ms}ms`;
+
+              if (url === pinned) meta = `${meta} · ${t("debug.pinned")}`;
 
               return (
                 <View key={url} style={styles.serverItem}>
@@ -403,6 +497,10 @@ const makeStyles = (colors: ColorsType) =>
       marginTop: 16,
 
       marginRight: 16,
+    },
+    profiles: {
+      gap: 4,
+      marginBottom: 12,
     },
     label: {
       color: colors.TextPrimary,

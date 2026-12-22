@@ -375,6 +375,13 @@ const Russian = {
     },
   },
   debug: {
+    profile: "Профиль серверов",
+    profileConfirmTitle: "Переключиться на {{profile}}?",
+    profileConfirmText:
+      "Вы выйдете из аккаунта, данные на устройстве сотрутся, приложение перезапустится.",
+    devUnavailable: "Dev-серверы не отвечают. Включите NetBird на этом устройстве.",
+    profileUnavailable: "Серверы этого профиля не отвечают.",
+    pinned: "выбран вручную",
     store: "Магазин",
     deviceId: "ID устройства",
     apiServers: "API-серверы",

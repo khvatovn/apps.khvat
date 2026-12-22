@@ -381,6 +381,13 @@ const German = {
     },
   },
   debug: {
+    profile: "Serverprofil",
+    profileConfirmTitle: "Zu {{profile}} wechseln?",
+    profileConfirmText:
+      "Du wirst abgemeldet, lokale Daten werden gelöscht und die App startet neu.",
+    devUnavailable: "Die Dev-Server antworten nicht. Aktiviere NetBird auf diesem Gerät.",
+    profileUnavailable: "Die Server dieses Profils antworten nicht.",
+    pinned: "manuell gewählt",
     store: "Store",
     deviceId: "Geräte-ID",
     apiServers: "API-Server",

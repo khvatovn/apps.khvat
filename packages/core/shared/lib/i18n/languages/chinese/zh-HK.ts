@@ -365,6 +365,12 @@ const ChineseHK = {
     },
   },
   debug: {
+    profile: "伺服器設定檔",
+    profileConfirmTitle: "切換到 {{profile}}？",
+    profileConfirmText: "您將登出帳號，本機資料會被清除，應用程式將重新啟動。",
+    devUnavailable: "開發伺服器沒有回應。請在此裝置上開啟 NetBird。",
+    profileUnavailable: "此設定檔的伺服器沒有回應。",
+    pinned: "手動選擇",
     store: "商店",
     deviceId: "裝置 ID",
     apiServers: "API 伺服器",
