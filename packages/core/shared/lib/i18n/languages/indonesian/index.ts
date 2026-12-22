@@ -317,6 +317,8 @@ const Indonesian = {
       codeExpired: "Kode telah kedaluwarsa",
       tooManyAttempts: "Terlalu banyak percobaan. Minta kode baru atau coba lagi besok.",
       resendCooldown: "Harap tunggu sebelum meminta kode baru",
+      codeAlreadySent:
+        "Kode sudah dikirim ke email ini. Anda dapat meminta kode baru dalam 45 detik",
       passwordRequired: "Masukkan kata sandi",
       invalidCredentials: "Email atau kata sandi tidak valid",
       emailNotVerified: "Email belum diverifikasi",

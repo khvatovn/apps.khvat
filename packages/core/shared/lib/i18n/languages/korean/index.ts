@@ -313,6 +313,7 @@ const Korean = {
       codeExpired: "코드가 만료되었습니다",
       tooManyAttempts: "시도 횟수가 너무 많습니다. 새 코드를 요청하거나 내일 다시 시도해 주세요.",
       resendCooldown: "다시 보내기 전에 잠시 기다려 주세요",
+      codeAlreadySent: "이 이메일로 이미 코드를 보냈습니다. 45초 후에 새 코드를 요청할 수 있습니다",
       passwordRequired: "비밀번호를 입력하세요",
       invalidCredentials: "이메일 또는 비밀번호가 올바르지 않습니다",
       emailNotVerified: "이메일이 인증되지 않았습니다",

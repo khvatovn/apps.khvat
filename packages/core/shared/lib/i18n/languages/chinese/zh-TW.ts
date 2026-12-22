@@ -309,6 +309,7 @@ const ChineseTW = {
       codeExpired: "驗證碼已過期",
       tooManyAttempts: "嘗試次數過多。請重新取得驗證碼，或明天再試。",
       resendCooldown: "請稍候再重新寄送",
+      codeAlreadySent: "驗證碼已寄送至此信箱，45 秒後可重新取得",
       passwordRequired: "請輸入密碼",
       invalidCredentials: "電子郵件或密碼錯誤",
       emailNotVerified: "電子郵件尚未驗證",

@@ -316,6 +316,8 @@ const English = {
       codeExpired: "The code has expired",
       tooManyAttempts: "Too many attempts. Request a new code or try again tomorrow.",
       resendCooldown: "Please wait before requesting a new code",
+      codeAlreadySent:
+        "A code has already been sent to this email. You can request a new one in 45 seconds",
       passwordRequired: "Enter your password",
       invalidCredentials: "Invalid email or password",
       emailNotVerified: "Email is not verified",

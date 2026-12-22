@@ -319,6 +319,7 @@ const SpanishMX = {
       codeExpired: "El código ha expirado",
       tooManyAttempts: "Demasiados intentos. Solicita un código nuevo o inténtalo mañana.",
       resendCooldown: "Espera antes de solicitar un nuevo código",
+      codeAlreadySent: "Ya enviamos un código a este correo. Podrás solicitar otro en 45 segundos",
       passwordRequired: "Ingresa tu contraseña",
       invalidCredentials: "Correo electrónico o contraseña incorrectos",
       emailNotVerified: "El correo electrónico no está verificado",

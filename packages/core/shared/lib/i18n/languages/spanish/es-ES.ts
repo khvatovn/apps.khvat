@@ -322,6 +322,8 @@ const SpanishES = {
       codeExpired: "El código ha caducado",
       tooManyAttempts: "Demasiados intentos. Solicita un código nuevo o inténtalo mañana.",
       resendCooldown: "Espera antes de solicitar un nuevo código",
+      codeAlreadySent:
+        "Ya hemos enviado un código a este correo. Podrás solicitar otro en 45 segundos",
       passwordRequired: "Introduce tu contraseña",
       invalidCredentials: "Correo electrónico o contraseña no válidos",
       emailNotVerified: "El correo electrónico no está verificado",

@@ -321,6 +321,8 @@ const German = {
       tooManyAttempts:
         "Zu viele Versuche. Fordere einen neuen Code an oder versuche es morgen erneut.",
       resendCooldown: "Bitte warte, bevor du einen neuen Code anforderst",
+      codeAlreadySent:
+        "Der Code wurde bereits an diese E-Mail gesendet. Einen neuen kannst du in 45 Sekunden anfordern",
       passwordRequired: "Gib dein Passwort ein",
       invalidCredentials: "Ungültige E-Mail oder Passwort",
       emailNotVerified: "E-Mail ist nicht bestätigt",

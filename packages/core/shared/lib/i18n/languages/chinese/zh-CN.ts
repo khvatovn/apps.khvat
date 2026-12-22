@@ -309,6 +309,7 @@ const ChineseCN = {
       codeExpired: "验证码已过期",
       tooManyAttempts: "尝试次数过多。请重新获取验证码，或明天再试。",
       resendCooldown: "请稍候再重新发送",
+      codeAlreadySent: "验证码已发送至此邮箱，45 秒后可重新获取",
       passwordRequired: "请输入密码",
       invalidCredentials: "邮箱或密码错误",
       emailNotVerified: "邮箱未验证",

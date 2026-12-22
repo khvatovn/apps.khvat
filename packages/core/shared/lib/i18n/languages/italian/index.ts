@@ -320,6 +320,8 @@ const Italian = {
       codeExpired: "Il codice è scaduto",
       tooManyAttempts: "Troppi tentativi. Richiedi un nuovo codice o riprova domani.",
       resendCooldown: "Attendi prima di richiedere un nuovo codice",
+      codeAlreadySent:
+        "Il codice è già stato inviato a questa email. Puoi richiederne uno nuovo tra 45 secondi",
       passwordRequired: "Inserisci la password",
       invalidCredentials: "Email o password non validi",
       emailNotVerified: "Email non verificata",

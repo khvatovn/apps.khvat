@@ -320,6 +320,8 @@ const PortuguesePT = {
       codeExpired: "O código expirou",
       tooManyAttempts: "Demasiadas tentativas. Peça um novo código ou tente amanhã.",
       resendCooldown: "Aguarde antes de solicitar um novo código",
+      codeAlreadySent:
+        "Já foi enviado um código para este e-mail. Pode solicitar um novo dentro de 45 segundos",
       passwordRequired: "Introduza a palavra-passe",
       invalidCredentials: "E-mail ou palavra-passe inválidos",
       emailNotVerified: "O e-mail não está verificado",

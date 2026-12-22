@@ -88,6 +88,8 @@ const mapServerError = (status: number, code?: string): Record<string, string> =
       return { date: "invalidDate" };
     case "too_many_attempts":
       return { email: "tooManyAttempts" };
+    case "resend_cooldown":
+      return { email: "codeAlreadySent" };
   }
   return { email: commonAuthError(status, code) ?? "somethingWrong" };
 };

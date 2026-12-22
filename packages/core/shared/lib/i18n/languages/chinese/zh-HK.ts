@@ -309,6 +309,7 @@ const ChineseHK = {
       codeExpired: "代碼已過期",
       tooManyAttempts: "嘗試次數過多。請重新索取驗證碼，或明天再試。",
       resendCooldown: "請稍候再要求新代碼",
+      codeAlreadySent: "代碼已寄到此電郵，45 秒後可要求新代碼",
       passwordRequired: "請輸入密碼",
       invalidCredentials: "電郵或密碼無效",
       emailNotVerified: "電郵尚未驗證",

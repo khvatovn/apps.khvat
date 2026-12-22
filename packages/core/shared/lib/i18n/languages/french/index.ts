@@ -320,6 +320,8 @@ const French = {
       codeExpired: "Le code a expiré",
       tooManyAttempts: "Trop de tentatives. Demandez un nouveau code ou réessayez demain.",
       resendCooldown: "Veuillez attendre avant de demander un nouveau code",
+      codeAlreadySent:
+        "Un code a déjà été envoyé à cette adresse e-mail. Vous pourrez en demander un nouveau dans 45 secondes",
       passwordRequired: "Entrez votre mot de passe",
       invalidCredentials: "E-mail ou mot de passe invalide",
       emailNotVerified: "E-mail non vérifié",

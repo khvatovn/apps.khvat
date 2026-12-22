@@ -318,6 +318,7 @@ const Russian = {
       codeExpired: "Код истёк",
       tooManyAttempts: "Слишком много попыток. Запросите новый код или попробуйте завтра.",
       resendCooldown: "Подождите перед повторной отправкой",
+      codeAlreadySent: "Код уже отправлен на эту почту. Новый можно запросить через 45 секунд",
       passwordRequired: "Введите пароль",
       invalidCredentials: "Неверный email или пароль",
       emailNotVerified: "Email не подтверждён",
