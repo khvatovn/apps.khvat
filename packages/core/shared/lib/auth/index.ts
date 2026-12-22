@@ -1,4 +1,5 @@
 import { apiFetch, ApiFetchOptions } from "@nihongo/core/shared/lib/api-gateway";
+import { restoreKey } from "@nihongo/core/shared/lib/restore-key";
 
 import {
   clearTokens,
@@ -26,8 +27,11 @@ export const refreshAccessToken = (): Promise<string | null> => {
 
   refreshing = (async () => {
     try {
+      const known = await getRefreshToken();
+      await restoreKey.settled();
       const refresh = await getRefreshToken();
       if (!refresh) return null;
+      if (refresh !== known) return await getAccessToken();
 
       const res = await apiFetch(
         "/api/v2/auth/refresh",
@@ -109,7 +113,7 @@ export const logout = async ({
       const request = authFetch("/api/v2/auth/logout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refresh_token: refresh }),
+        body: JSON.stringify({ refresh_token: refresh, restore_key_id: await restoreKey.id() }),
       });
       await (timeout ? withTimeout(request, timeout) : request);
     }
@@ -117,6 +121,7 @@ export const logout = async ({
     console.log("error auth/logout");
   } finally {
     await clearTokens({ notify });
+    await restoreKey.clear();
   }
 };
 
@@ -143,7 +148,9 @@ export const deleteAccount = async (code: string): Promise<AccountActionResult> 
     body: JSON.stringify({ code }),
   });
   const error = await readError(res);
-  return { ok: res.ok || error === "user_not_found", status: res.status, error };
+  const ok = res.ok || error === "user_not_found";
+  if (ok) await restoreKey.clear();
+  return { ok, status: res.status, error };
 };
 
 export type Profile = {

@@ -28,7 +28,7 @@ export type ProgressDeps = {
   legacyKeys: { studyActivity: string; completedLessons: string; kanaStatistics: string };
 };
 
-type Pending = { batch: number; ops: ProgressOp[] };
+type Pending = { batch: number; ops: ProgressOp[]; deviceId?: string };
 
 type Persisted = {
   deviceId: string;
@@ -37,6 +37,20 @@ type Persisted = {
   snapshot: ProgressState;
   pending: Pending | null;
   queue: ProgressOp[];
+};
+
+export const rebindDevice = (raw: string, newId: string): string => {
+  const stored = JSON.parse(raw) as Partial<Persisted>;
+  if (!stored.deviceId) return raw;
+
+  return JSON.stringify({
+    ...stored,
+    deviceId: newId,
+    nextBatch: 1,
+    pending: stored.pending
+      ? { ...stored.pending, deviceId: stored.pending.deviceId ?? stored.deviceId }
+      : null,
+  });
 };
 
 const REJECTED = new Set([400, 413, 422]);
@@ -143,7 +157,7 @@ export const createProgressStore = (deps: ProgressDeps) => {
       if (current.pending) {
         const pending = current.pending;
         const result = await deps.api.apply({
-          device_id: current.deviceId,
+          device_id: pending.deviceId ?? current.deviceId,
           batch: pending.batch,
           ops: pending.ops,
         });

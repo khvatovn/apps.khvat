@@ -44,26 +44,25 @@ done
 # 2. Replace old dump files
 find "$DUMP_DIR" -maxdepth 1 -name '*.ts' ! -name 'index.ts' -delete
 
-imports=""
 entries=""
 for lang in "${LANGS[@]}"; do
   var="dump$(var_suffix "$lang")"
   printf 'export const %s = %s as const;\n' "$var" "$(jq -S '{ data: .data }' "$TMP_DIR/$lang.json")" \
     >"$DUMP_DIR/$lang.ts"
 
-  imports+="import { $var } from \"./$lang\";"$'\n'
-  entries+="  \"$lang\": $var as unknown as { data: Chapter[] },"$'\n'
+  entries+="  \"$lang\": () => require(\"./$lang\").$var,"$'\n'
 done
 
 cat >"$DUMP_DIR/index.ts" <<EOF
 import { Chapter } from "../types";
 
-$imports
-const dumps: Record<string, { data: Chapter[] }> = {
+type Dump = { data: Chapter[] };
+
+const dumps: Record<string, () => Dump> = {
 $entries};
 
-export function getDump(lang: string): unknown[] | null {
-  return dumps[lang]?.data ?? null;
+export function getDump(lang: string): Chapter[] | null {
+  return dumps[lang]?.().data ?? null;
 }
 EOF
 

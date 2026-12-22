@@ -109,7 +109,7 @@ export const LessonsProvider = ({ children }: { children: ReactNode }) => {
     const lessonsObj = lessonsRaw ? JSON.parse(lessonsRaw) : null;
     const cachedChapters: Chapter[] | null =
       lessonsObj?.lang === newLang ? lessonsObj.lessons : null;
-    const dumpChapters = (getDump(newLang) as Chapter[]) ?? [];
+    const dumpChapters = getDump(newLang) ?? [];
 
     try {
       const { data: serverLessons, status } = await getLessons(newLang, signal);

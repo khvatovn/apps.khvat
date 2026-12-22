@@ -95,6 +95,11 @@ export default [
     },
   },
 
+  {
+    files: ["packages/core/scripts/babel-plugin-*.js", "apps/kana/src/**/model/dump/index.ts"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+
   // Turn OFF every formatting rule — Prettier owns formatting. MUST be last.
   prettier,
 ];

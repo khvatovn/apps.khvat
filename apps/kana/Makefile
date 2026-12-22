@@ -1,3 +1,7 @@
+VERSION := $(shell sed -n 's/^VERSION=//p' .env)
+BUILD_NUMBER := $(shell sed -n 's/^BUILD_NUMBER=//p' .env)
+DIST = dist/$(VERSION)-$(BUILD_NUMBER)
+
 install:
 	bun install
 
@@ -8,38 +12,38 @@ start:
 
 # * Build for android .aab (Play Store)
 build_android_aab_google:
-	mkdir -p dist
+	mkdir -p $(DIST)
 	rm -rf android
-	eas build --platform android --profile production_google --local --output dist/app_google_store.aab
+	eas build --platform android --profile production_google --local --output $(DIST)/app_google_store.aab
 
 # * Build for android .aab (RuStore)
 build_android_aab_rustore:
-	mkdir -p dist
+	mkdir -p $(DIST)
 	rm -rf android
-	eas build --platform android --profile production_rustore --local --output dist/app_rustore.aab
+	eas build --platform android --profile production_rustore --local --output $(DIST)/app_rustore.aab
 
 # * Build for android .aab (Huawei AppGallery)
 build_android_aab_huawei:
-	mkdir -p dist
+	mkdir -p $(DIST)
 	rm -rf android
-	eas build --platform android --profile production_huawei --local --output dist/app_huawei.aab
+	eas build --platform android --profile production_huawei --local --output $(DIST)/app_huawei.aab
 
 # * Build for android .apk ( for testing )
 build_android_apk:
-	mkdir -p dist
+	mkdir -p $(DIST)
 	rm -rf android
-	eas build --platform android --profile production_apk --local --output dist/app.apk
+	eas build --platform android --profile production_apk --local --output $(DIST)/app.apk
 
 # * Development Build for android (.apk)
 build_android_dev:
-	mkdir -p dist
+	mkdir -p $(DIST)
 	rm -rf android
-	eas build --platform android --profile development --local --output dist/dev_app.apk
+	eas build --platform android --profile development --local --output $(DIST)/dev_app.apk
 
 # * Build for iOS
 build_ios:
-	mkdir -p dist
-	eas build --platform ios --profile production_ios --local --output dist/app.ipa
+	mkdir -p $(DIST)
+	eas build --platform ios --profile production_ios --local --output $(DIST)/app.ipa
 
 # ? Submission to App Stores
 
@@ -60,14 +64,14 @@ devices:
 #        make install_android_apk DEVICE=38301FDJH00JKB
 install_android_apk:
 	$(ADB) uninstall $(ANDROID_PACKAGE) || true
-	$(ADB) install dist/app.apk
+	$(ADB) install $(DIST)/app.apk
 
 # * Install the development .apk on a connected Android device
 # Usage: make install_android_dev
 #        make install_android_dev DEVICE=38301FDJH00JKB
 install_android_dev:
 	$(ADB) uninstall $(ANDROID_PACKAGE) || true
-	$(ADB) install dist/dev_app.apk
+	$(ADB) install $(DIST)/dev_app.apk
 
 uninstall_android:
 	$(ADB) uninstall $(ANDROID_PACKAGE) || true

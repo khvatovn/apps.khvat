@@ -17,8 +17,10 @@ import { ThemeProvider } from "@nihongo/core/shared/contexts/theme/theme-context
 import { TransliterationsProvider } from "@nihongo/core/shared/contexts/transliteration/transliteration";
 import { ApiGatewayProvider } from "@nihongo/core/shared/lib/api-gateway";
 import { SavedLanguageGate } from "@nihongo/core/shared/lib/i18n/saved-language-gate";
+import { InstallationGate } from "@nihongo/core/shared/lib/installation/installation-gate";
 import { PageInsetsProvider } from "@nihongo/core/shared/lib/layout/page-insets-provider";
 import NotificationsWrapper from "@nihongo/core/shared/lib/notifications";
+import { SessionRestoreProvider } from "@nihongo/core/shared/lib/restore-key/session-restore-provider";
 import AppWrapper from "@nihongo/core/shared/ui/layouts/app-wrapper";
 import { Providers } from "@nihongo/core/shared/ui/providers";
 import { AppRegistry, View } from "react-native";
@@ -44,7 +46,9 @@ const App: React.FC = () => {
           providers={[
             [ThemeProvider],
             [AppWrapper],
+            [InstallationGate],
             [ApiGatewayProvider],
+            [SessionRestoreProvider],
             [SavedLanguageGate],
             [RemoteConfigProvider],
             [SafeAreaProvider],

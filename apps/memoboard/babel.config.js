@@ -4,6 +4,7 @@ module.exports = function (api) {
     presets: ["babel-preset-expo"],
     plugins: [
       "module:react-native-dotenv",
+      "../../packages/core/scripts/babel-plugin-phosphor-icons.js",
       [
         "module-resolver",
         {

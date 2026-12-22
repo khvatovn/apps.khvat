@@ -59,7 +59,10 @@ const config = {
     googleServicesFile: process.env.GOOGLE_SERVICES_JSON_PATH,
     package: process.env.ANDROID_PACKAGE,
     versionCode: parseInt(process.env.BUILD_NUMBER),
-    blockedPermissions: ["android.permission.RECORD_AUDIO"],
+    blockedPermissions: [
+      "android.permission.RECORD_AUDIO",
+      "android.permission.SYSTEM_ALERT_WINDOW",
+    ],
     version: process.env.VERSION,
   },
   web: {

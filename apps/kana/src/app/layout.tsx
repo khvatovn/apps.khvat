@@ -6,6 +6,7 @@ import { ResetContext } from "@nihongo/core/shared/contexts/reset-context/reset-
 import { useThemeContext } from "@nihongo/core/shared/contexts/theme/theme-context";
 import { initTransliterationMap } from "@nihongo/core/shared/data/lettersTable";
 import { loadFonts } from "@nihongo/core/shared/fonts/load-fonts";
+import { restoreKey } from "@nihongo/core/shared/lib/restore-key";
 import { fonts } from "@nihongo/core/shared/typography";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
@@ -61,10 +62,7 @@ const Layout: React.FC = () => {
         const loadAllFonts = async () =>
           new Promise<void>((resolve, reject) => {
             loadFonts({
-              successful: async () => {
-                await new Promise((r) => setTimeout(r, 100));
-                resolve();
-              },
+              successful: () => resolve(),
               error: (e) => {
                 console.warn("Error loading fonts:", e);
                 reject(e);
@@ -73,7 +71,7 @@ const Layout: React.FC = () => {
             });
           });
 
-        await loadAllFonts();
+        await Promise.all([loadAllFonts(), checkAuth()]);
 
         initTransliterationMap();
       } catch (error) {
@@ -88,8 +86,14 @@ const Layout: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    checkAuth();
+    if (resetKey > 0) checkAuth();
   }, [resetKey]);
+
+  useEffect(() => {
+    void restoreKey.restored().then((restored) => {
+      if (restored) forceReset();
+    });
+  }, []);
 
   const currentTheme = colors._theme.includes("dark")
     ? { dark: true, colors: colors, fonts: fonts }

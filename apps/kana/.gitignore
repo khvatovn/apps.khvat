@@ -47,3 +47,7 @@ client_secret_*.json
 credentials
 credentials.json
 /ios
+
+# Local Expo modules
+/modules/*/android/build
+/modules/*/android/.cxx
