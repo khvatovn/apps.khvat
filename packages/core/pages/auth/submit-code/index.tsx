@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { resendVerification, verifyEmail } from "@nihongo/core/features/auth/api";
 import { completeAuth } from "@nihongo/core/features/auth/lib/completeAuth";
 import { commonAuthError } from "@nihongo/core/features/auth/lib/serverError";
+import { useChallenge } from "@nihongo/core/features/auth/lib/use-challenge";
 import { AUTH_ROUTES, AuthParamList } from "@nihongo/core/features/auth/routes";
 import { useResetApp } from "@nihongo/core/shared/contexts/reset-context/reset-context";
 import { ColorsType, useThemeContext } from "@nihongo/core/shared/contexts/theme/theme-context";
@@ -55,6 +56,8 @@ export const SubmitCode: React.FC = () => {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | undefined>();
   const [submitting, setSubmitting] = useState(false);
+
+  const { challengeView, withChallenge } = useChallenge();
   const [resending, setResending] = useState(false);
 
   const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SEC);
@@ -111,7 +114,9 @@ export const SubmitCode: React.FC = () => {
     setResending(true);
     setError(undefined);
     try {
-      const { ok, status, body } = await resendVerification(email, region);
+      const { ok, status, body } = await withChallenge((challenge) =>
+        resendVerification(email, region, challenge),
+      );
 
       if (ok || status === 204) {
         setCooldown(RESEND_COOLDOWN_SEC);
@@ -133,6 +138,7 @@ export const SubmitCode: React.FC = () => {
 
   return (
     <KeyboardScrollLayout onBack={goBack}>
+      {challengeView}
       <View style={styles.header}>
         <Text style={styles.title}>{t("auth.verifyEmail.title")}</Text>
       </View>

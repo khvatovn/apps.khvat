@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import { requestPasswordReset } from "@nihongo/core/features/auth/api";
 import { commonAuthError } from "@nihongo/core/features/auth/lib/serverError";
+import { useChallenge } from "@nihongo/core/features/auth/lib/use-challenge";
 import { AUTH_ROUTES, AuthParamList } from "@nihongo/core/features/auth/routes";
 import { ColorsType, useThemeContext } from "@nihongo/core/shared/contexts/theme/theme-context";
 import { Typography } from "@nihongo/core/shared/typography";
@@ -46,6 +47,8 @@ export const ResetPasswordAskEmailPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const { challengeView, withChallenge } = useChallenge();
+
   const validationError = useMemo(() => {
     const result = emailSchema.safeParse(email);
     return result.success ? undefined : result.error.issues[0]?.message;
@@ -79,7 +82,9 @@ export const ResetPasswordAskEmailPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const { ok, status, body } = await requestPasswordReset(trimmed);
+      const { ok, status, body } = await withChallenge((challenge) =>
+        requestPasswordReset(trimmed, challenge),
+      );
 
       if (ok && body.region) {
         navigation.navigate(AUTH_ROUTES.RESET_PASSWORD_SUBMIT_CODE, {
@@ -99,6 +104,7 @@ export const ResetPasswordAskEmailPage: React.FC = () => {
 
   return (
     <KeyboardScrollLayout onBack={goBack}>
+      {challengeView}
       <View style={styles.header}>
         <Text style={styles.title}>{t("auth.resetPassword.title")}</Text>
       </View>

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import { signUpWithEmail } from "@nihongo/core/features/auth/api";
 import { commonAuthError } from "@nihongo/core/features/auth/lib/serverError";
+import { useChallenge } from "@nihongo/core/features/auth/lib/use-challenge";
 import { AUTH_ROUTES, AuthParamList } from "@nihongo/core/features/auth/routes";
 import { ColorsType, useThemeContext } from "@nihongo/core/shared/contexts/theme/theme-context";
 import { useGatewayUrl } from "@nihongo/core/shared/lib/api-gateway";
@@ -122,6 +123,8 @@ export const SignUpPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const { challengeView, withChallenge } = useChallenge();
+
   const setField = (name: string, val: string) => {
     setData((prev) => ({ ...prev, [name]: val }));
 
@@ -157,12 +160,15 @@ export const SignUpPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const { status, body } = await signUpWithEmail({
-        email,
-        password: data["password"],
-        name: data["name"].trim(),
-        date_of_birth: formatDate(new Date(data["date"])),
-      });
+      const { status, body } = await withChallenge((challenge) =>
+        signUpWithEmail({
+          email,
+          password: data["password"],
+          name: data["name"].trim(),
+          date_of_birth: formatDate(new Date(data["date"])),
+          challenge,
+        }),
+      );
 
       if (status === 201 && body?.region) {
         navigation.navigate(AUTH_ROUTES.SUBMIT_CODE, { email, region: body.region });
@@ -179,6 +185,7 @@ export const SignUpPage: React.FC = () => {
 
   return (
     <KeyboardScrollLayout onBack={goBack}>
+      {challengeView}
       <View style={styles.header}>
         <Text style={styles.title}>{t("auth.signUp.title")}</Text>
       </View>

@@ -32,6 +32,7 @@ export type SignUpPayload = {
   password: string;
   name: string;
   date_of_birth: string;
+  challenge?: string;
 };
 
 export const signUpWithEmail = (payload: SignUpPayload) =>
@@ -40,8 +41,8 @@ export const signUpWithEmail = (payload: SignUpPayload) =>
 export const verifyEmail = (email: string, code: string, region: string) =>
   postJson("/api/v2/auth/verify-email", { email, code, region });
 
-export const resendVerification = (email: string, region: string) =>
-  postJson("/api/v2/auth/resend-verification", { email, region });
+export const resendVerification = (email: string, region: string, challenge?: string) =>
+  postJson("/api/v2/auth/resend-verification", { email, region, challenge });
 
 export const oauthGoogle = (idToken: string) =>
   postJson("/api/v2/auth/oauth/google", { id_token: idToken });
@@ -73,14 +74,14 @@ export const checkGoogleOAuthAvailability = async (): Promise<GoogleOAuthAvailab
   return (await res.json()) as GoogleOAuthAvailability;
 };
 
-export const requestPasswordReset = (email: string) =>
-  postJson("/api/v2/auth/password/forgot", { email });
+export const requestPasswordReset = (email: string, challenge?: string) =>
+  postJson("/api/v2/auth/password/forgot", { email, challenge });
 
 export const verifyResetCode = (email: string, code: string, region: string) =>
   postJson("/api/v2/auth/password/verify-code", { email, code, region });
 
-export const resendResetCode = (email: string, region: string) =>
-  postJson("/api/v2/auth/password/resend", { email, region });
+export const resendResetCode = (email: string, region: string, challenge?: string) =>
+  postJson("/api/v2/auth/password/resend", { email, region, challenge });
 
 export const resetPassword = (
   email: string,

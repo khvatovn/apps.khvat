@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { resendResetCode, verifyResetCode } from "@nihongo/core/features/auth/api";
 import { commonAuthError } from "@nihongo/core/features/auth/lib/serverError";
+import { useChallenge } from "@nihongo/core/features/auth/lib/use-challenge";
 import { AUTH_ROUTES, AuthParamList } from "@nihongo/core/features/auth/routes";
 import { ColorsType, useThemeContext } from "@nihongo/core/shared/contexts/theme/theme-context";
 import { Typography } from "@nihongo/core/shared/typography";
@@ -54,6 +55,8 @@ export const ResetPasswordSubmitCodePage: React.FC = () => {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | undefined>();
   const [submitting, setSubmitting] = useState(false);
+
+  const { challengeView, withChallenge } = useChallenge();
   const [resending, setResending] = useState(false);
 
   const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SEC);
@@ -113,7 +116,9 @@ export const ResetPasswordSubmitCodePage: React.FC = () => {
     setResending(true);
     setError(undefined);
     try {
-      const { ok, status, body } = await resendResetCode(email, region);
+      const { ok, status, body } = await withChallenge((challenge) =>
+        resendResetCode(email, region, challenge),
+      );
 
       if (ok || status === 204) {
         setCooldown(RESEND_COOLDOWN_SEC);
@@ -135,6 +140,7 @@ export const ResetPasswordSubmitCodePage: React.FC = () => {
 
   return (
     <KeyboardScrollLayout onBack={goBack}>
+      {challengeView}
       <View style={styles.header}>
         <Text style={styles.title}>{t("auth.resetPassword.title")}</Text>
       </View>
