@@ -8,12 +8,12 @@ import { ColorsType, useThemeContext } from "@nihongo/core/shared/contexts/theme
 import useSetLanguage from "@nihongo/core/shared/lib/i18n/hooks/useSetLanguage";
 import { usePagePadding } from "@nihongo/core/shared/lib/layout/use-page-padding";
 import { Typography } from "@nihongo/core/shared/typography";
+import { LanguageFlag } from "@nihongo/core/shared/ui/language-flag";
 import SafeLayout from "@nihongo/core/shared/ui/layouts/safe-layout";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useTranslation } from "react-i18next";
 import { View, Text, StyleSheet, Image, ScrollView, Pressable } from "react-native";
-import CountryFlag from "react-native-country-flag";
 import { EdgeInsets, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import welcomeLogo from "../../shared/assets/app/icon.png";
@@ -47,21 +47,6 @@ const WelcomePage: React.FC = () => {
     });
   }, [navigation]);
 
-  const getIsoCode = (key: ShortLanguage) => {
-    if (key === ShortLanguage.EN) return "us";
-    if (key === ShortLanguage.ES_ES) return "es";
-    if (key === ShortLanguage.ES_MX) return "mx";
-    if (key === ShortLanguage.PT_BR) return "br";
-    if (key === ShortLanguage.PT_PT) return "pt";
-    if (key === ShortLanguage.ko) return "kr";
-
-    if (key === ShortLanguage.ZH_CN) return "cn";
-    if (key === ShortLanguage.ZH_HK) return "hk";
-    if (key === ShortLanguage.ZH_TW) return "tw";
-
-    return key;
-  };
-
   return (
     <SafeLayout disableButton>
       <View style={styles.page}>
@@ -88,11 +73,7 @@ const WelcomePage: React.FC = () => {
                 style={[styles.languageView, { justifyContent: "space-between", width: "100%" }]}
               >
                 <View style={styles.languageView}>
-                  <CountryFlag
-                    style={styles.languageFlag}
-                    isoCode={getIsoCode(item.key)}
-                    size={24}
-                  />
+                  <LanguageFlag language={item.key} />
                   <Text style={styles.languageTitle}>{item.title}</Text>
                 </View>
 
@@ -169,11 +150,6 @@ const makeStyles = (colors: ColorsType, insets: EdgeInsets, pagePadding: number)
       padding: 12,
       borderRadius: 12,
       height: 56,
-    },
-    languageFlag: {
-      borderRadius: 24,
-      width: 24,
-      height: 24,
     },
     languageView: {
       flexDirection: "row",

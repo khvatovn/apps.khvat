@@ -2,6 +2,8 @@ const { mergeConfig } = require("@react-native/metro-config");
 const { getDefaultConfig } = require("expo/metro-config");
 const path = require("path");
 
+const { withZodLocales } = require("../../packages/core/scripts/metro-zod-locales");
+
 const projectRoot = __dirname;
 const monorepoRoot = path.resolve(projectRoot, "../..");
 
@@ -17,6 +19,7 @@ const config = {
     ],
     assetExts: [...assetExts, "wasm"].filter((ext) => ext !== "svg"),
     sourceExts: [...sourceExts, "svg"],
+    resolveRequest: withZodLocales(defaultConfig.resolver.resolveRequest),
   },
   transformer: {
     babelTransformerPath: require.resolve("react-native-svg-transformer"),

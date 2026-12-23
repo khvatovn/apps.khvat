@@ -7,12 +7,12 @@ import useSetLanguage from "@nihongo/core/shared/lib/i18n/hooks/useSetLanguage";
 import { usePagePadding } from "@nihongo/core/shared/lib/layout/use-page-padding";
 import usePreviewSetting from "@nihongo/core/shared/lib/settings/usePreviewSetting";
 import { Typography } from "@nihongo/core/shared/typography";
+import { LanguageFlag } from "@nihongo/core/shared/ui/language-flag";
 import { ModalHeader } from "@nihongo/core/shared/ui/modal-header/modal-header";
 import { ModelContainer } from "@nihongo/core/shared/ui/model-container/model-container";
 import { useNavigation } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
 import { FlatList, View, StyleSheet, Text, Pressable } from "react-native";
-import CountryFlag from "react-native-country-flag";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type ItemProps = {
@@ -27,29 +27,10 @@ const Item = ({ title, lang, colors, onPress, active }: ItemProps) => {
   const pagePadding = usePagePadding();
   const styles = makeStyles(colors, pagePadding);
 
-  const getIsoCode = (key: ShortLanguage) => {
-    if (key === ShortLanguage.EN) return "us";
-    if (key === ShortLanguage.ES_ES) return "es";
-    if (key === ShortLanguage.ES_MX) return "mx";
-    if (key === ShortLanguage.PT_BR) return "br";
-    if (key === ShortLanguage.PT_PT) return "pt";
-    if (key === ShortLanguage.ko) return "kr";
-
-    if (key === ShortLanguage.ZH_CN) return "cn";
-    if (key === ShortLanguage.ZH_HK) return "hk";
-    if (key === ShortLanguage.ZH_TW) return "tw";
-
-    return key;
-  };
-
   return (
     <Pressable onPress={onPress} style={active ? styles.item__active : styles.item}>
       <View style={styles.row}>
-        <CountryFlag
-          style={styles.languageFlag}
-          isoCode={getIsoCode((lang || "") as ShortLanguage)}
-          size={24}
-        />
+        <LanguageFlag language={lang as ShortLanguage} />
         <Text style={active ? styles.item__text_active : styles.item__text}>{title}</Text>
       </View>
 
@@ -198,11 +179,6 @@ const makeStyles = (colors: ColorsType, pagePadding: number) =>
       ...Typography.boldDefault,
       color: colors.TextContrast,
       lineHeight: 24,
-    },
-    languageFlag: {
-      borderRadius: 24,
-      width: 24,
-      height: 24,
     },
   });
 

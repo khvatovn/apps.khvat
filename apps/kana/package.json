@@ -52,7 +52,6 @@
     "react-i18next": "^15.7.3",
     "react-native": "0.88.1",
     "react-native-app-auth": "^8.4.0",
-    "react-native-country-flag": "^2.0.2",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-in-app-review": "^4.4.2",
     "react-native-reserved-regions": "0.2.0",

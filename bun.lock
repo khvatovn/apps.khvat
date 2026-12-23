@@ -66,7 +66,6 @@
         "react-i18next": "^15.7.3",
         "react-native": "0.88.1",
         "react-native-app-auth": "^8.4.0",
-        "react-native-country-flag": "^2.0.2",
         "react-native-gesture-handler": "~3.3.0",
         "react-native-in-app-review": "^4.4.2",
         "react-native-reserved-regions": "0.2.0",
@@ -139,7 +138,6 @@
         "react-i18next": "^15.7.3",
         "react-native": "0.88.1",
         "react-native-app-auth": "^8.4.0",
-        "react-native-country-flag": "^2.0.2",
         "react-native-gesture-handler": "~3.3.0",
         "react-native-in-app-review": "^4.4.2",
         "react-native-rustore-review": "git+https://gitflic.ru/project/rustore/react-native-rustore-review-sdk.git",
@@ -207,7 +205,6 @@
         "react-i18next": "^15.7.3",
         "react-native": "0.88.1",
         "react-native-app-auth": "^8.4.1",
-        "react-native-country-flag": "^2.0.2",
         "react-native-gesture-handler": "~3.3.0",
         "react-native-safe-area-context": "~5.10.1",
         "react-native-svg": "15.16.0",
@@ -1524,8 +1521,6 @@
     "react-native-app-auth": ["react-native-app-auth@8.4.1", "", { "dependencies": { "invariant": "2.2.4", "react-native-base64": "0.0.2" }, "peerDependencies": { "react-native": ">=0.63.0" } }, "sha512-i1Gz5+/Kg00Ep5jXxUonmJs3sGG6Dui6u0GwxIb2D8ns2NMiEHd3PxV6DAvsH8a/0z7UdGrbkT4tnJ3M0/lCEg=="],
 
     "react-native-base64": ["react-native-base64@0.0.2", "", {}, "sha512-Fu/J1a2y0X22EJDWqJR2oEa1fpP4gTFjYxk8ElJdt1Yak3HOXmFJ7EohLVHU2DaQkgmKfw8qb7u/48gpzveRbg=="],
-
-    "react-native-country-flag": ["react-native-country-flag@2.0.2", "", {}, "sha512-5LMWxS79ZQ0Q9ntYgDYzWp794+HcQGXQmzzZNBR1AT7z5HcJHtX7rlk8RHi7RVzfp5gW6plWSZ4dKjRpu/OafQ=="],
 
     "react-native-dotenv": ["react-native-dotenv@3.4.12", "", { "dependencies": { "dotenv": "^17.4.2" }, "peerDependencies": { "@babel/runtime": "^7.20.6" } }, "sha512-CEHSiLTaE1vwW/TgI5CIp/AXi2/O2Lz6oZwbxHGMRNLr50cUXMaR5ThHW/FIFWnrNK5VRCWB2YmFzk6p3csVkg=="],
 

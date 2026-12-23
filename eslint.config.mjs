@@ -96,7 +96,7 @@ export default [
   },
 
   {
-    files: ["packages/core/scripts/babel-plugin-*.js", "apps/kana/src/**/model/dump/index.ts"],
+    files: ["packages/core/scripts/*.js", "apps/kana/src/**/model/dump/index.ts"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 

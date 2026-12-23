@@ -1,0 +1,12 @@
+export { default as de } from "zod/v4/locales/de.js";
+export { default as en } from "zod/v4/locales/en.js";
+export { default as es } from "zod/v4/locales/es.js";
+export { default as fr } from "zod/v4/locales/fr.js";
+export { default as id } from "zod/v4/locales/id.js";
+export { default as it } from "zod/v4/locales/it.js";
+export { default as ko } from "zod/v4/locales/ko.js";
+export { default as pt } from "zod/v4/locales/pt.js";
+export { default as ptBR } from "zod/v4/locales/pt-BR.js";
+export { default as ru } from "zod/v4/locales/ru.js";
+export { default as zhCN } from "zod/v4/locales/zh-CN.js";
+export { default as zhTW } from "zod/v4/locales/zh-TW.js";
