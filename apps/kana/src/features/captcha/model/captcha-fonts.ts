@@ -62,7 +62,7 @@ const prepareDirectory = (fonts: CaptchaFont[]) => {
 
 const downloadPack = async (font: CaptchaFont, signal: AbortSignal) => {
   const response = await abortable(
-    apiFetch(`/file/${font.file}`, { signal }, { timeout: DOWNLOAD_TIMEOUT }),
+    apiFetch(`/media/lessons/${font.file}`, { signal }, { timeout: DOWNLOAD_TIMEOUT }),
     signal,
   );
   if (!response.ok) throw new Error(`pack download failed: ${response.status}`);
