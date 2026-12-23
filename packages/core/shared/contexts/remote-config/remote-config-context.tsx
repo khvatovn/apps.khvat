@@ -13,6 +13,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTranslation } from "react-i18next";
 import { AppState } from "react-native";
 
+import { applyRemoteGateways } from "../../lib/api-gateway";
 import { FeatureFlagsService } from "../../services/feature-flags-service/feature-flags-service";
 
 import { fetchRemoteConfig } from "./api";
@@ -94,7 +95,9 @@ export const RemoteConfigProvider: FunctionComponent<{ children: ReactNode }> = 
   }, [i18n.language]);
 
   useEffect(() => {
-    if (config) FeatureFlagsService.setRemoteFlags(config.feature_flags);
+    if (!config) return;
+    FeatureFlagsService.setRemoteFlags(config.feature_flags);
+    applyRemoteGateways(config.api_gateways).catch(() => {});
   }, [config]);
 
   const getField = (key: string): unknown | null => {

@@ -4,6 +4,7 @@ import {
   API_GATEWAY_CUSTOM,
   API_GATEWAY_LAST_GOOD,
   API_GATEWAY_PINNED,
+  API_GATEWAY_REMOTE,
 } from "@nihongo/core/shared/constants/storageKeys";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AppState } from "react-native";
@@ -11,6 +12,7 @@ import { AppState } from "react-native";
 import { getTokenRegion } from "../auth/claims";
 
 import { ApiProfile, getProfileGateways, readApiProfile } from "./profile";
+import { parseRemoteGateways, readRemoteGateways, RemoteGateways } from "./remote-gateways";
 
 const PING_TIMEOUT = 4_000;
 const REQUEST_TIMEOUT = 60_000;
@@ -45,13 +47,23 @@ class ApiGatewayService {
 
   private _pinned: string | null = null;
 
+  private _remote: RemoteGateways | null = null;
+
   constructor() {}
 
   // * Получение активного, выбранного gateway
   getCurrentGateway = (): string | null => this._current;
 
   // * Получение только base gateways (из .env)
-  getBaseGateways = (): string[] => getProfileGateways(this._profile);
+  getBaseGateways = (): string[] => [
+    ...new Set([
+      ...getProfileGateways(this._profile),
+      ...(this._remote?.gateways ?? []).map(({ url }) => url),
+    ]),
+  ];
+
+  isGatewayDisabled = (url: string): boolean =>
+    this._remote?.gateways.some((gateway) => gateway.url === url && gateway.disabled) ?? false;
 
   getProfile = (): ApiProfile => this._profile;
 
@@ -99,6 +111,41 @@ class ApiGatewayService {
   selectFastest = (urls: string[], exclude?: string): Promise<string> => {
     const candidates = urls.filter((url) => url !== exclude);
     return Promise.any((candidates.length > 0 ? candidates : urls).map(this.ping));
+  };
+
+  private selectAvailable = async (exclude?: string): Promise<string> => {
+    const urls = this.getBaseGateways();
+    const others = urls.filter((url) => url !== exclude);
+    const candidates = others.length > 0 ? others : urls;
+    const active = candidates.filter((url) => !this.isGatewayDisabled(url));
+    const disabled = candidates.filter(this.isGatewayDisabled);
+
+    if (active.length === 0) return this.selectFastest(disabled);
+
+    try {
+      return await this.selectFastest(active);
+    } catch (error) {
+      if (disabled.length === 0) throw error;
+      return this.selectFastest(disabled);
+    }
+  };
+
+  applyRemoteGateways = async (value: unknown): Promise<void> => {
+    const next = parseRemoteGateways(value);
+    if (!next) return;
+
+    await this.loadCustomGateways();
+    if (this._remote && next.version < this._remote.version) return;
+
+    const serialized = JSON.stringify(next);
+    if (serialized === JSON.stringify(this._remote)) return;
+
+    this._remote = next;
+    this._probeCache = null;
+    await AsyncStorage.setItem(API_GATEWAY_REMOTE, serialized).catch(() => {});
+
+    await this._selection?.catch(() => {});
+    await this.reselect();
   };
 
   probeAll = (urls: string[]): Promise<GatewayStatus[]> => {
@@ -157,7 +204,7 @@ class ApiGatewayService {
         await this.loadCustomGateways();
         if (this._pinned) return this.setCurrent(this._pinned);
 
-        const fastest = await this.selectFastest(this.getBaseGateways(), exclude);
+        const fastest = await this.selectAvailable(exclude);
         return this.setCurrent(this._pinned ?? fastest);
       };
 
@@ -178,6 +225,7 @@ class ApiGatewayService {
   private readCustomGateways = async (): Promise<void> => {
     this._profile = await readApiProfile();
     this._pinned = await AsyncStorage.getItem(API_GATEWAY_PINNED);
+    this._remote = readRemoteGateways(await AsyncStorage.getItem(API_GATEWAY_REMOTE));
     const raw = await AsyncStorage.getItem(API_GATEWAY_CUSTOM);
     this._customGateways = raw ? (JSON.parse(raw) as string[]) : [];
   };
@@ -325,6 +373,7 @@ class ApiGatewayService {
 const apiGatewayService = new ApiGatewayService();
 
 export const addCustomGateway = apiGatewayService.addCustomGateway;
+export const applyRemoteGateways = apiGatewayService.applyRemoteGateways;
 export const autoSelect = apiGatewayService.autoSelect;
 export const ensureSelected = apiGatewayService.ensureSelected;
 export const forceSelect = apiGatewayService.forceSelect;
@@ -333,6 +382,7 @@ export const getCurrentGateway = apiGatewayService.getCurrentGateway;
 export const getBaseGateways = apiGatewayService.getBaseGateways;
 export const getApiProfile = apiGatewayService.getProfile;
 export const getPinnedGateway = apiGatewayService.getPinnedGateway;
+export const isGatewayDisabled = apiGatewayService.isGatewayDisabled;
 export const removeCustomGateway = apiGatewayService.removeCustomGateway;
 export const probeGateway = apiGatewayService.probeGateway;
 export const apiFetch = apiGatewayService.apiFetch;
@@ -390,7 +440,7 @@ export const useGatewayUrl = (path: string): string | undefined => {
 // ? Абсолютный url отдаёт как есть, имя файла (uuid.png) — c самым быстрым gateway: {gateway}/file/{name}
 export const useFileUrl = (src: string): string | undefined => {
   const isAbsolute = /^https?:\/\//i.test(src);
-  const gatewayUrl = useGatewayUrl(isAbsolute ? "" : `/file/${src}`);
+  const gatewayUrl = useGatewayUrl(isAbsolute ? "" : `/media/lessons/${src}`);
 
   return isAbsolute ? src : gatewayUrl;
 };

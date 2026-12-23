@@ -27,6 +27,7 @@ import {
   getCurrentGateway,
   getBaseGateways,
   getPinnedGateway,
+  isGatewayDisabled,
   probeGateway,
   ProbeResult,
   removeCustomGateway,
@@ -400,6 +401,7 @@ const DebugInfo: React.FC = () => {
               else if (!probe.ok) meta = t("debug.unreachable");
               else meta = `${probe.region} · ${probe.ms}ms`;
 
+              if (isGatewayDisabled(url)) meta = `${meta} · disabled`;
               if (url === pinned) meta = `${meta} · ${t("debug.pinned")}`;
 
               return (
