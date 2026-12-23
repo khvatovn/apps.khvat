@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ConnectionResetModule"],
+    "appDelegateSubscribers": ["ConnectionResetAppDelegateSubscriber"]
+  },
+  "android": {
+    "modules": ["org.khvat.connectionreset.ConnectionResetModule"]
+  }
+}

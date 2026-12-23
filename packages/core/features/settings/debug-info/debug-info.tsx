@@ -142,7 +142,8 @@ const DebugInfo: React.FC = () => {
       .catch(() => {});
 
     ensureSelected()
-      .then((url: string) => {
+      .catch(() => null)
+      .then((url: string | null) => {
         setActiveGateway(url);
         setPinned(getPinnedGateway());
         setProfile(getApiProfile());

@@ -14,6 +14,7 @@ vi.mock("@react-native-async-storage/async-storage", () => ({
   },
 }));
 vi.mock("react-native", () => ({ AppState: { addEventListener: vi.fn() } }));
+vi.mock("../connections", () => ({ resetConnections: vi.fn() }));
 
 const FAST = "https://fast.test";
 const SLOW = "https://slow.test";

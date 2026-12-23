@@ -10,6 +10,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AppState } from "react-native";
 
 import { getTokenRegion } from "../auth/claims";
+import { resetConnections } from "../connections";
 
 import { ApiProfile, getProfileGateways, readApiProfile } from "./profile";
 import { parseRemoteGateways, readRemoteGateways, RemoteGateways } from "./remote-gateways";
@@ -17,6 +18,7 @@ import { parseRemoteGateways, readRemoteGateways, RemoteGateways } from "./remot
 const PING_TIMEOUT = 4_000;
 const REQUEST_TIMEOUT = 60_000;
 const STALL_TIMEOUT = 5_000;
+const BODY_STALL_TIMEOUT = 10_000;
 const PROBE_CACHE_TTL = 30_000;
 
 type PingBody = { ok?: boolean; region?: string };
@@ -25,6 +27,10 @@ const REGION_ALIASES: Record<string, string> = { my: "asia", jp: "asia", fi: "eu
 
 const sameRegion = (a: string, b: string): boolean =>
   (REGION_ALIASES[a] ?? a) === (REGION_ALIASES[b] ?? b);
+
+const isIdempotent = (method: string = "GET"): boolean =>
+  ["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase());
+
 export type ProbeResult = { ok: true; region: string; ms: number } | { ok: false };
 export type GatewayStatus = { url: string; region: string } & ProbeResult;
 
@@ -88,7 +94,11 @@ class ApiGatewayService {
 
   requestPing = async (base: string): Promise<PingBody> => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), PING_TIMEOUT);
+    let isTimedOut = false;
+    const timer = setTimeout(() => {
+      isTimedOut = true;
+      controller.abort();
+    }, PING_TIMEOUT);
 
     try {
       const response = await fetch(`${base}/api/ping`, { signal: controller.signal });
@@ -98,6 +108,9 @@ class ApiGatewayService {
       if (body?.ok !== true) throw new Error(`ping ${base}: not ok`);
 
       return body;
+    } catch (error) {
+      if (isTimedOut) await resetConnections();
+      throw error;
     } finally {
       clearTimeout(timer);
     }
@@ -254,7 +267,9 @@ class ApiGatewayService {
       responds(this.ping(base)),
       responds(this.selectFastest(others)),
     ]);
-    return !isAlive && hasReplacement;
+    if (isAlive || hasReplacement) return !isAlive;
+
+    return responds(this.selectFastest([base, ...others]));
   };
 
   // * Достаёт из localStorage все api gateway
@@ -357,6 +372,36 @@ class ApiGatewayService {
     return this.reselect();
   };
 
+  private bufferBody = async (response: Response, abort: () => void): Promise<void> => {
+    let isStalled = false;
+    const reader = response.clone().body?.getReader();
+    if (!reader) return;
+
+    const readChunk = async (): Promise<boolean> => {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+
+      const stalled = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          isStalled = true;
+          reject(new Error("response body stalled"));
+          abort();
+        }, BODY_STALL_TIMEOUT);
+      });
+
+      try {
+        const { done } = await Promise.race([reader.read(), stalled]);
+        return !done;
+      } catch (error) {
+        if (isStalled) await resetConnections();
+        throw error;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    while (await readChunk());
+  };
+
   private request = async (
     base: string,
     path: string,
@@ -379,12 +424,26 @@ class ApiGatewayService {
     if (init?.signal?.aborted) abort();
     init?.signal?.addEventListener("abort", abort, { once: true });
 
-    try {
-      return await fetch(`${base}${path}`, { ...init, signal: controller.signal });
-    } finally {
+    const settle = () => {
       isSettled = true;
       clearTimeout(timer);
       clearTimeout(stallTimer);
+    };
+
+    try {
+      const response = await fetch(`${base}${path}`, { ...init, signal: controller.signal });
+      settle();
+
+      try {
+        await this.bufferBody(response, abort);
+      } catch (error) {
+        if (isIdempotent(init?.method) || init?.signal?.aborted) throw error;
+        if (!this._pinned) this.invalidate(base).catch(() => {});
+      }
+
+      return response;
+    } finally {
+      settle();
       init?.signal?.removeEventListener("abort", abort);
     }
   };
@@ -398,9 +457,6 @@ class ApiGatewayService {
     const base = await this.ensureSelected();
 
     const allowFailover = options?.failover !== false && !this._pinned;
-
-    const isIdempotent = (method: string = "GET"): boolean =>
-      ["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase());
 
     let failedResponse: Response | null = null;
     let failure: unknown;
