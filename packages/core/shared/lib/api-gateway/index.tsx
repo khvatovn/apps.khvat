@@ -16,6 +16,7 @@ import { parseRemoteGateways, readRemoteGateways, RemoteGateways } from "./remot
 
 const PING_TIMEOUT = 4_000;
 const REQUEST_TIMEOUT = 60_000;
+const STALL_TIMEOUT = 5_000;
 const PROBE_CACHE_TTL = 30_000;
 
 type PingBody = { ok?: boolean; region?: string };
@@ -41,7 +42,7 @@ class ApiGatewayService {
   private _selection: Promise<string> | null = null;
 
   // * Кэш последнего опроса всех gateway — probeAll ходит в сеть по всем url сразу
-  private _probeCache: { at: number; statuses: Promise<GatewayStatus[]> } | null = null;
+  private _probeCache: { at: number; statuses: Promise<GatewayStatus>[] } | null = null;
 
   private _profile: ApiProfile = "prod";
 
@@ -148,14 +149,11 @@ class ApiGatewayService {
     await this.reselect();
   };
 
-  probeAll = (urls: string[]): Promise<GatewayStatus[]> => {
-    return Promise.all(
-      urls.map(async (url) => ({ url, region: "unknown", ...(await this.probeGateway(url)) })),
-    );
-  };
+  probeAll = (urls: string[]): Promise<GatewayStatus>[] =>
+    urls.map(async (url) => ({ url, region: "unknown", ...(await this.probeGateway(url)) }));
 
   // * То же самое, но с коротким кэшем: параллельные вызовы шарят один опрос
-  private probeAllCached = (): Promise<GatewayStatus[]> => {
+  private probeAllCached = (): Promise<GatewayStatus>[] => {
     const now = Date.now();
 
     if (this._probeCache && now - this._probeCache.at < PROBE_CACHE_TTL) {
@@ -172,10 +170,25 @@ class ApiGatewayService {
   // * Шлюз региона, в котором лежат данные пользователя (регион берётся из клейма токена)
   resolveUserGateway = async (): Promise<string | null> => {
     await this.loadCustomGateways();
-    const [region, statuses] = await Promise.all([getTokenRegion(), this.probeAllCached()]);
+    const region = await getTokenRegion();
     if (!region) return null;
 
-    return statuses.find((status) => status.ok && sameRegion(status.region, region))?.url ?? null;
+    const statuses = this.probeAllCached();
+    const isUserGateway = (status: GatewayStatus): boolean =>
+      status.ok && sameRegion(status.region, region);
+
+    if (this._pinned) {
+      const pinned = await statuses[0];
+      if (isUserGateway(pinned)) return pinned.url;
+    }
+
+    return Promise.any(
+      statuses.map(async (pending) => {
+        const status = await pending;
+        if (!isUserGateway(status)) throw new Error(`${status.url}: not a user gateway`);
+        return status.url;
+      }),
+    ).catch(() => null);
   };
 
   forceSelect = async (url: string): Promise<boolean> => {
@@ -216,9 +229,32 @@ class ApiGatewayService {
   };
 
   // * Если мертвый gateway всё ещё активный, выбрать новый, исключив этот
-  invalidate = (deadUrl: string): Promise<string> => {
-    if (this._current === deadUrl) this._current = null;
+  invalidate = async (deadUrl: string): Promise<string> => {
+    if (this._current && this._current !== deadUrl) return this._current;
+
+    if (this._selection) {
+      const selected = await this._selection.catch(() => null);
+      if (selected && (selected !== deadUrl || this._pinned)) return selected;
+    }
+
     return this.reselect(deadUrl);
+  };
+
+  private isDead = async (base: string): Promise<boolean> => {
+    const others = this.getBaseGateways().filter((url) => url !== base);
+    if (others.length === 0) return false;
+
+    const responds = (check: Promise<string>): Promise<boolean> =>
+      check.then(
+        () => true,
+        () => false,
+      );
+
+    const [isAlive, hasReplacement] = await Promise.all([
+      responds(this.ping(base)),
+      responds(this.selectFastest(others)),
+    ]);
+    return !isAlive && hasReplacement;
   };
 
   // * Достаёт из localStorage все api gateway
@@ -322,7 +358,8 @@ class ApiGatewayService {
   };
 
   private request = async (
-    url: string,
+    base: string,
+    path: string,
     init: RequestInit | undefined,
     timeout: number,
   ): Promise<Response> => {
@@ -330,13 +367,24 @@ class ApiGatewayService {
     const abort = () => controller.abort();
     const timer = setTimeout(abort, timeout);
 
+    let isSettled = false;
+    const abortIfDead = async () => {
+      const isDead = await this.isDead(base);
+      if (isDead && !isSettled) abort();
+    };
+
+    const isWatched = !this._pinned && !(init?.body instanceof FormData);
+    const stallTimer = isWatched ? setTimeout(abortIfDead, STALL_TIMEOUT) : undefined;
+
     if (init?.signal?.aborted) abort();
     init?.signal?.addEventListener("abort", abort, { once: true });
 
     try {
-      return await fetch(url, { ...init, signal: controller.signal });
+      return await fetch(`${base}${path}`, { ...init, signal: controller.signal });
     } finally {
+      isSettled = true;
       clearTimeout(timer);
+      clearTimeout(stallTimer);
       init?.signal?.removeEventListener("abort", abort);
     }
   };
@@ -354,19 +402,38 @@ class ApiGatewayService {
     const isIdempotent = (method: string = "GET"): boolean =>
       ["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase());
 
+    let failedResponse: Response | null = null;
+    let failure: unknown;
+
     try {
-      const response = await this.request(`${base}${path}`, init, timeout);
+      const response = await this.request(base, path, init, timeout);
 
       const shouldFailover = response.status >= 500 && isIdempotent(init?.method);
       if (!shouldFailover || !allowFailover) return response;
+      failedResponse = response;
     } catch (error) {
       if (init?.signal?.aborted) throw error;
-      if (!allowFailover) throw error;
+      if (!allowFailover) {
+        if (!this._pinned) this.invalidate(base).catch(() => {});
+        throw error;
+      }
+      failure = error;
     }
 
-    const fallback = await this.invalidate(base);
+    const fallback = await this.invalidate(base).catch(() => null);
     console.log("[api] fail", { from: base, to: fallback, path });
-    return this.request(`${fallback}${path}`, init, timeout);
+
+    if (!fallback) {
+      if (failedResponse) return failedResponse;
+      throw failure;
+    }
+
+    try {
+      return await this.request(fallback, path, init, timeout);
+    } catch (error) {
+      if (failedResponse && !init?.signal?.aborted) return failedResponse;
+      throw error;
+    }
   };
 }
 
